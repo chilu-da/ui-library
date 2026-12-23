@@ -58,12 +58,30 @@ import {
 } from "./model";
 import { guide, lessons } from "./guide";
 import Sample from "./sample";
+import MotionLibrary from "./motion-library";
+import {
+  officialBooks,
+  officialBook,
+  LibraryTabs,
+  OfficialOverview,
+  OfficialCatalog,
+  searchOfficial,
+  officialMatch,
+  officialGroupHref,
+  OfficialEmbed,
+} from "./official";
 import { hasNative } from "./availability";
 const root = document.documentElement;
 const label = (x) => x.label || x.name;
 const group = (x) => x.topic || x.group || categories[x.cat][0];
 const versions = (x) =>
-  collections.map((b) => b.rows.find((y) => y.id === x.id)).filter(Boolean);
+  collections
+    .map((b) =>
+      b.rows.find(
+        (y) => y.id === x.id && hasNative(y) && y.topic !== "組み合わせ例",
+      ),
+    )
+    .filter(Boolean);
 const prioritized = [
   "m1",
   "m2",
@@ -76,26 +94,27 @@ const prioritized = [
   "ant",
   "spectrum",
   "radix",
-  "apple",
 ];
 const comparable = [...new Set([...first, ...items])].filter(
   (x) => versions(x).length > 1,
 );
 const href = (s = "C", props = {}) => {
   const p = new URLSearchParams();
-  if (s !== "C") p.set("s", s);
+  p.set("s", s);
   for (let [key, v] of Object.entries(props))
     if (v != null && v !== "") p.set(key, v);
   return p.size ? "?" + p : "./";
 };
 const detail = (x) =>
-  x.key
-    ? href(x.section, { book: x.key })
-    : href(x.book ? bookOf(x.book).section : x.section, {
-        book: x.book,
-        id: x.id,
-        part: x.label,
-      });
+  officialMatch(x)
+    ? officialGroupHref(officialMatch(x).book, officialMatch(x).group)
+    : x.key
+      ? href(x.section, { book: x.key })
+      : href(x.book ? bookOf(x.book).section : x.section, {
+          book: x.book,
+          id: x.id,
+          part: x.label,
+        });
 function go(to, replace = false) {
   if (!replace)
     history.replaceState(
@@ -268,7 +287,9 @@ const allOf = (s) =>
           ]
         : items.filter((x) => x.section === s);
 function Catalog({ s, book, p, limit, update }) {
-  const list = book?.rows || allOf(s),
+  const list = book
+      ? book.rows.filter((x) => hasNative(x) && x.topic !== "組み合わせ例")
+      : allOf(s),
     groups =
       !book && "CFP".includes(s)
         ? categories.filter((c) => c[2] === s).map((c) => c[0])
@@ -337,7 +358,10 @@ function Catalog({ s, book, p, limit, update }) {
 }
 function SearchPage({ p, limit, update }) {
   const q = p.q || "",
-    list = search(q),
+    officialResults = searchOfficial(q),
+    list = search(q).filter(
+      (x) => !x.book || (hasNative(x) && x.topic !== "組み合わせ例"),
+    ),
     input = useRef();
   return (
     <section>
@@ -356,7 +380,19 @@ function SearchPage({ p, limit, update }) {
           className="pl-12 h-11 text-base"
         />
       </div>
-      {!q.trim() ? null : !list.length ? (
+      {officialResults.length > 0 && (
+        <>
+          <h2>公式実例</h2>
+          {officialResults.slice(0, limit).map((x) => (
+            <Row key={x.href} title={x.title} value={x.context} to={x.href} />
+          ))}
+          {officialResults.length > limit && (
+            <More limit={limit} list={officialResults} update={update} />
+          )}
+        </>
+      )}
+      {list.length > 0 && q.trim() && <h2>図鑑・ライブラリ</h2>}
+      {!q.trim() ? null : !list.length && !officialResults.length ? (
         <p role="status">一致する項目がありません。</p>
       ) : (
         list
@@ -429,11 +465,18 @@ function Compare({ p, update }) {
         {active.map((y) => (
           <div key={detail(y)}>
             <h2>{bookOf(y.book).title}</h2>
-            <Sample x={y} />
+            {officialMatch(y) ? (
+              <OfficialEmbed
+                book={officialMatch(y).book}
+                example={officialMatch(y).example}
+              />
+            ) : (
+              <Sample x={y} />
+            )}
             <Row
               to={detail(y)}
               title={y.label}
-              value={hasNative(y) ? "" : "独自の例"}
+              value={officialMatch(y) ? "公式実例" : "公式パッケージを使用"}
             />
           </div>
         ))}
@@ -549,9 +592,7 @@ function Detail({ s, book, p, x }) {
                   {book.org}
                   <ArrowUpRight />
                 </a>
-                {(!hasNative(x) || x.topic === "組み合わせ例") && (
-                  <span>図鑑独自の操作例</span>
-                )}
+                <span>公式パッケージを使用した図鑑の操作例</span>
               </div>
             )}
             {!tab && book && (
@@ -710,7 +751,9 @@ function App() {
     Object.hasOwn(nav, p.s) ||
     ["search", "settings", "menu", "compare"].includes(p.s)
       ? p.s
-      : "C";
+      : p.id
+        ? "C"
+        : "D";
   const book = collections.find((b) => b.key === p.book && b.section === s);
   const x =
     p.id && s !== "compare"
@@ -722,7 +765,7 @@ function App() {
             (t) => t.id === p.id && t.section === s,
           )
       : null;
-  const limit = Math.min(2048, Math.max(32, parseInt(p.show) || 32));
+  const limit = Math.min(4096, Math.max(96, parseInt(p.show) || 96));
   const update = (v) => {
     history.replaceState(history.state, "", href(s, { ...p, ...v }));
     refresh();
@@ -773,9 +816,24 @@ function App() {
       (document.querySelector("h1")?.textContent || "図鑑") + " — UI Library";
   }, [route]);
   const props = { s, p, x, book, limit, update, refresh };
+  const isLibrary = s === "D" || s === "L";
+  const ob = officialBook(p.book);
+  const localBooks = collections
+    .filter((b) => !officialBook(b.key) && b.key !== "apple")
+    .map((b) => ({
+      ...b,
+      rows: b.rows.filter((x) => hasNative(x) && x.topic !== "組み合わせ例"),
+    }));
+  const tabs = [
+    ...localBooks.slice(0, 3),
+    ...officialBooks,
+    ...localBooks.slice(3),
+  ];
+  const isOfficial = isLibrary && ob;
   return (
     <TooltipProvider delayDuration={450}>
       <Header s={s} x={x} />
+      {isLibrary && <LibraryTabs books={tabs} selected={p.book} />}
       <main key={route.key} id="main" tabIndex={-1}>
         {s === "menu" ? (
           <section>
@@ -790,7 +848,13 @@ function App() {
           <Compare {...props} />
         ) : s === "search" ? (
           <SearchPage {...props} />
-        ) : x ? (
+        ) : s === "M" && !p.id ? (
+          <MotionLibrary p={p} update={update} />
+        ) : isOfficial ? (
+          <OfficialCatalog book={ob} p={p} update={update} />
+        ) : isLibrary && !p.book ? (
+          <OfficialOverview books={tabs} />
+        ) : x && (!book || (hasNative(x) && x.topic !== "組み合わせ例")) ? (
           <Detail {...props} />
         ) : p.id || (p.book && !book) ? (
           <section>

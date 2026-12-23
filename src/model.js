@@ -159,20 +159,24 @@ export const collections = [
       names.split("|").map((p) => mapPart(p, key, g)),
     ),
   })),
-  ...base.slice(1).map((b) => {
-    const rows = [...b.rows];
-    for (const part of extra[b.key]?.split("|") || []) {
-      const x = mapPart(part, b.key);
-      if (!rows.some((y) => y.label === x.label || y.id === x.id)) rows.push(x);
-    }
-    return {
-      ...b,
-      rows: rows.map((x) => ({
-        ...x,
-        topic: b.key === "glass" ? x.topic : categories[x.cat][0],
-      })),
-    };
-  }),
+  ...base
+    .slice(1)
+    .filter((b) => b.key !== "apple")
+    .map((b) => {
+      const rows = [...b.rows];
+      for (const part of extra[b.key]?.split("|") || []) {
+        const x = mapPart(part, b.key);
+        if (!rows.some((y) => y.label === x.label || y.id === x.id))
+          rows.push(x);
+      }
+      return {
+        ...b,
+        rows: rows.map((x) => ({
+          ...x,
+          topic: b.key === "glass" ? x.topic : categories[x.cat][0],
+        })),
+      };
+    }),
 ];
 export const bookOf = (key) => collections.find((b) => b.key === key);
 export const first =

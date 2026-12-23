@@ -7,6 +7,7 @@ const write = (p, v) => fs.writeFileSync(p, v);
 const copy = (p, t) => fs.copyFileSync("node_modules/" + p, "dist/" + t);
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("static", "dist", { recursive: true });
+copy("animate.css/animate.min.css", "animate.css");
 const lines = (f) =>
   read("source/" + f + ".txt")
     .trim()
@@ -114,6 +115,7 @@ const paths = new Set([
         .join("/"),
     ),
   "material-design-lite",
+  "animate.css",
   "material-components-web",
   "@fontsource/roboto",
   "@fontsource/material-icons",
