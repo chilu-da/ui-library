@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="m1.css" />
+    <style>
+      @font-face {
+        font-family: Roboto;
+        src: url(r400.woff2);
+      }
+      @font-face {
+        font-family: Roboto;
+        font-weight: 500;
+        src: url(r500.woff2);
+      }
+      @font-face {
+        font-family: "Material Icons";
+        src: url(icons.woff2);
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font:
+          14px Roboto,
+          sans-serif;
+        color: #212121;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        overflow: auto;
+      }
+      #stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 92vw;
+        min-width: min(70vw, 180px);
+        flex-wrap: wrap;
+      }
+      #stage > * {
+        max-width: 100%;
+      }
+      .material-icons {
+        text-transform: none !important;
+        font: 24px "Material Icons";
+        font-feature-settings: "liga";
+      }
+      .mdl-switch,
+      .mdl-radio,
+      .mdl-checkbox {
+        width: auto;
+      }
+      .mdl-slider__container,
+      .mdc-slider {
+        width: 180px;
+      }
+      .mdl-tabs,
+      .mdc-tab-bar {
+        min-width: 190px;
+      }
+      output {
+        position: fixed;
+        bottom: 6px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 12px;
+      }
+      body:has(.mdl-card) #stage,
+      body:has(.mdc-card) #stage {
+        width: 230px;
+      }
+      .mdl-card,
+      .mdc-card {
+        width: 210px;
+        min-height: auto;
+        padding: 16px;
+        gap: 12px;
+      }
+      .mdl-layout__container {
+        inset: 0;
+      }
+      .mdc-list-item,
+      .mdl-list__item {
+        cursor: pointer;
+      }
+      .mdl-list,
+      .mdc-list {
+        width: 195px;
+        background: white;
+        padding: 0;
+      }
+      .mdc-select {
+        min-width: 166px;
+      }
+      .mdc-form-field {
+        gap: 6px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:not([class]),
+      select {
+        background: white;
+        padding: 9px 14px;
+        border: 1px solid #999;
+        border-radius: 3px;
+      }
+      table td,
+      table th {
+        padding: 6px 12px !important;
+      }
+      .mdl-snackbar,
+      .mdc-snackbar {
+        min-width: 0;
+        width: 96%;
+      }
+      .mdc-snackbar__surface {
+        min-width: 0;
+      }
+      .mdc-menu-surface--anchor {
+        position: relative;
+      }
+      .mdc-dialog__surface {
+        padding: 16px;
+      }
+      .mdc-text-field {
+        width: 190px;
+      }
+      .mdc-chip {
+        cursor: pointer;
+      }
+      html[data-mini] output {
+        display: none;
+      }
+      html[data-mini] body {
+        overflow: hidden;
+      }
+      .mdc-drawer {
+        max-width: 77vw;
+      }
+      .mdc-dialog .mdc-dialog__surface {
+        min-width: 0;
+        padding: 0;
+      }
+      .mdc-top-app-bar .mdc-button,
+      .mdl-mini-footer .mdl-button {
+        color: white;
+      }
+      .mdc-drawer .mdc-deprecated-list-item {
+        width: 100%;
+      }
+      .mdl-layout__header {
+        display: flex !important;
+      }
+      .mdl-layout__drawer-button {
+        color: white;
+      }
+      .mdc-chip {
+        background: #e2e2e2;
+        border-radius: 18px;
+        padding: 6px 16px;
+        border: 0;
+      }
+      .mdc-list-item {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 16px;
+      }
+      .mdc-list-item:hover {
+        background: #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="stage"></main>
+    <output></output>
+    <script src="m1.js"></script>
+    <script src="legacy.js"></script>
+  </body>
+</html>

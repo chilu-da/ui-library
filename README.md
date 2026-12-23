@@ -1,28 +1,44 @@
 # UI Library
 
-[サイトを開く](https://ui-library.ogtmchiluda.workers.dev/)
+[UI Library](https://ui-library.ogtmchiluda.workers.dev/) はUIの名称と操作を調べる日本語の図鑑です。項目を開くと操作例が表示されます。検索語、カテゴリ、比較対象、開いているタブはURLに含まれます。外観などの設定はブラウザに保存します。
 
-日本語でUIの名称、形、使い方を調べる静的な図鑑。905項目と10コレクションの対応例、12種類のモーションを収録しています。ソースは外部APIやデータベースに依存しません。
+## ローカルで動かす
 
-## ローカルで開く
+Node.js 22 以降と npm を使います。
 
-リポジトリのルートで `python3 -m http.server 8091 --directory public` を実行し、http://127.0.0.1:8091/ を開きます。ブラウザの履歴、URLのクエリ、表示設定用のlocalStorageを使います。検索画面は / キーでも開けます。
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 8133 --directory dist
+```
 
-## 更新と検査
+ブラウザのテストは、上のサーバーを起動したまま別のターミナルから実行します。
 
-- source/catalog.txt は項目名、説明、図の指定、source/collections.txt は各コレクションの参照先と項目名です。対応する共通名は public/model.js にあります。
-- Python 3.10 以降で `python3 source/build.py` を実行し、生成した public/data.js も一緒にコミットします。件数を変更するときは、生成処理とテストの件数も見直してください。
-- Node.js 22.12 以降で `node tests/catalog.mjs` を実行すると、分類、各項目の出力、検索、設定をブラウザなしで検査できます。
-- ブラウザ検査は Playwright の chromium が必要です。`npm install --no-save playwright` と `npx playwright install chromium` の後、サーバーを起動した状態で `node tests/browser.cjs` を実行します。公開後は末尾が / の本番URLを環境変数 BASE_URL に指定できます。
+```sh
+npx playwright install chromium
+node tests/live.cjs
+node tests/actions.cjs
+```
 
-## Cloudflare Workers
+既存の Chromium 実行ファイルを使う場合は環境変数 CHROME にパスを指定できます。別の環境を確認する場合は BASE_URL に末尾が / のURLを指定してください。
 
-配信先は [ui-library.ogtmchiluda.workers.dev](https://ui-library.ogtmchiluda.workers.dev/) です。Workers の静的アセットとして public の内容だけを直接公開しています。GitHub からの自動デプロイは未設定です。
+## 構成
 
-1. main の最新内容を取得し、上記の検査を行います。
-2. Cloudflare の既存の ui-library Worker で静的アセットの新しいバージョンをアップロードします。ZIP の直下に index.html と _headers を含む public 内の全ファイルを置いてください。CLI を使う場合は、対象アカウントを確認してリポジトリのルートから `npx wrangler deploy` を実行できます。
-3. 公開後に `BASE_URL=https://ui-library.ogtmchiluda.workers.dev/ node tests/browser.cjs` で主要な画面と導線を検査します。
+- React、Tailwind CSS、shadcn/ui と Lucide を画面共通で使用します。shadcn/ui は公式レジストリの New York 版をリポジトリに収録しています。
+- source/catalog.txt は図鑑の原稿です。source/collections.txt と src/systems.js で各コレクションを定義します。共通の部品が複数のコレクションに登場します。
+- src/model.js が各製品の名称と共通項目を対応付けます。src/sample.jsx と src/extended.jsx に操作例、src/charts.jsx にチャートを実装しています。見出しと操作が近い項目は実装を共有します。
+- Material 1 は material-design-lite、Material 2 は material-components-web をそれぞれ独立したフレームで読み込み、Material 3 は @material/web のカスタム要素を使います。依存パッケージは npm から取得し、ビルド時に配信物に含めます。閲覧ごとの外部 API 呼び出しはありません。
+- src/availability.js は各ライブラリの実装を使う項目を判別します。公式部品に独自の操作を加えた例もあります。独自の Web 操作例や Material 3 の組み合わせ例は公式の単体部品と区別しています。Apple HIG の例は Web 用で、OS の純正部品ではありません。
+- 図鑑の例は端末内で試すためのものです。決済、認証、外部サービスへの送信は行いません。マイクなどの機能は端末の対応とユーザーの許可が必要です。
+- ビルド出力の licenses.txt と各バンドルのライセンス表示を配信してください。
 
-## 見本
+## 公開
 
-図と比較用のスタイルは構造を説明するための独自の表現です。同じ構造の項目は一部の図を共有します。主要な部品は詳細で操作できます。設計の説明にはカテゴリ共通の指針を含みます。各製品の正確な仕様と利用条件は各コレクションの出典を参照してください。
+Cloudflare Workers の静的アセットとして dist の中身を公開します。設定は wrangler.jsonc にあります。認証済みの環境ではビルド後に次のコマンドで更新できます。
+
+```sh
+npx wrangler deploy
+```
+
+ダッシュボードから更新する場合は dist の直下にある全ファイルをまとめてアップロードします。GitHub への push だけではデプロイされません。
