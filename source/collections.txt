@@ -1,0 +1,51 @@
+# Material Design 3 / Expressive|Google / デザインシステム|https://m3.material.io/components/
+操作|Filled Button, Icon Button, Extended FAB, Split Button, Button Group, FAB Menu
+ナビゲーション|Navigation Rail, Navigation Bar, Navigation Drawer, Tabs, Top App Bar, Bottom App Bar
+入力・選択|Text Field, Search, Checkbox, Radio Button, Slider, Switch, Segmented Button, Chips
+格納・表示|Card, List, Carousel, Divider, Side Sheet, Bottom Sheet
+通知・日付|Dialog, Snackbar, Tooltip, Badge, Progress Indicator, Date Picker, Time Picker
+# Apple HIG / Liquid Glass|Apple / プラットフォームの設計体系|https://developer.apple.com/design/human-interface-guidelines/
+操作・選択|Button, Toggle, Slider, Stepper, Segmented Control, Picker, Color Picker, Date Picker
+ナビゲーション|Tab Bar, Sidebar, Toolbar, Navigation Bar, Split View, Search
+提示・内容|Sheet, Popover, Alert, Menu, List, Table, Disclosure
+OS固有の系統|Widget, Live Activity, Control Center, App Switcher, Window Controls, Ornament
+素材と効果|Regular Glass, Clear Glass, Scroll Edge Effect, 形状変化
+# Fluent 2|Microsoft / デザインシステム|https://fluent2.microsoft.design/components/web/react/
+操作・移動|Button, Nav, Breadcrumb, Tablist, Link, Toolbar, Menu
+入力・選択|Combobox, Dropdown, Input, Field, Rating, Tag Picker, Spin Button, Switch
+提示・状態|Message Bar, Toast, Tooltip, Popover, Dialog, Drawer, Skeleton, Spinner
+表示・識別|Persona, Avatar, Avatar Group, Card, Badge, Carousel, Tree, List, Info Label
+# Carbon|IBM / デザインシステム|https://www.carbondesignsystem.com/building-blocks/core/components/overview/components
+操作・移動|Button, Content Switcher, UI Shell, Breadcrumb, Menu Buttons, Pagination, Tabs
+データ・表示|Data Table, Structured List, Contained List, Tree View, Tile, Tag
+入力|Dropdown, Multiselect, Text Input, Number Input, Search, Select, Toggle, Checkbox, Date Picker
+状態・提示|Inline Loading, Progress Indicator, Notification, Modal, Toggletip, Tooltip, AI Label
+# shadcn/ui|コンポーネント配布方式・Web UIコレクション|https://ui.shadcn.com/docs/components
+操作・移動|Button, Button Group, Sidebar, Tabs, Navigation Menu, Breadcrumb, Pagination
+入力|Field, Input, Textarea, Combobox, Native Select, Input OTP, Input Group, Switch
+補助面|Command, Hover Card, Drawer, Sheet, Dialog, Alert Dialog, Dropdown Menu, Context Menu
+データ・容器|Chart, Table, Data Table, Card, Carousel, Resizable, Scroll Area, Accordion
+状態・会話|Skeleton, Spinner, Progress, Alert, Empty, Tooltip, Badge, Bubble, Message, Trace
+# glassy-liquid|Web向けLiquid Glass表現 / 9und30|https://github.com/9und30/glassy-liquid
+基礎面|GlassScene, GlassSurface, GlassProgressiveBlur
+操作・値|GlassButton, GlassSwitch, GlassSlider
+ページ切替|GlassTabBar, GlassTab, GlassSegmented, GlassSegment
+メニュー|GlassMenu, GlassMenuItem, GlassMenuSeparator, GlassMenuLabel
+構造・検索・提示|GlassToolbar, GlassGroup, GlassSpacer, GlassSearch, GlassSheet
+# Radix Primitives|ヘッドレスUI基盤|https://www.radix-ui.com/primitives/docs/components
+選択|Checkbox, Radio Group, Select, Slider, Switch, Toggle, Toggle Group
+ナビゲーション|Tabs, Navigation Menu, Menubar, Toolbar
+提示|Dialog, Alert Dialog, Popover, Tooltip, Hover Card, Context Menu, Dropdown Menu
+格納・構造|Accordion, Collapsible, Scroll Area, Separator, Aspect Ratio, Avatar, Label
+# Ant Design|業務向けWebデザインシステム|https://ant.design/components/overview/
+移動と操作|Button, FloatButton, Anchor, Breadcrumb, Menu, Pagination, Steps, Tabs
+入力|AutoComplete, Cascader, ColorPicker, DatePicker, InputNumber, Mentions, Transfer, TreeSelect, Upload
+配置と表示|Flex, Grid, Masonry, Splitter, Card, Table, Calendar, Descriptions, Tree, Statistic
+# Material UI (MUI)|ReactによるMaterial系UI|https://mui.com/material-ui/all-components/
+操作・入力|Button, Button Group, FAB, Autocomplete, Checkbox, Rating, Slider, Text Field
+構造・移動|Drawer, App Bar, Bottom Navigation, Breadcrumbs, Pagination, Stepper, Tabs
+提示・表示|Accordion, Card, Dialog, Popover, Menu, Snackbar, Backdrop, Avatar, Skeleton, Tooltip
+# React Spectrum / Spectrum 2|Adobe / Web向けUI|https://react-spectrum.adobe.com/
+入力・選択|ComboBox, Picker, Checkbox, RadioGroup, Slider, Color Picker, Tag Group
+操作・提示|Action Button, Action Group, Dialog, Popover, Tooltip
+表示・構造|ListView, TableView, TreeView, Card, Avatar, Status Light

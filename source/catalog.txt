@@ -1,0 +1,942 @@
+# 操作|Actions|C
+Button|処理を実行する基本ボタン。|button:Action
+Filled Button|塗りつぶしで主要操作を強調する。|button:Filled
+Outlined Button|輪郭で区別する二次操作。|outline:Continue
+Text Button|文字だけで軽い操作を提示する。|text:Skip
+Elevated Button|面の高さで操作を区別する。|raise:Action
+Tonal Button|淡い色面で補助操作を区別する。|tonal:Action
+Ghost Button|通常は背景を持たない操作。|text:Edit
+Icon Button|図記号だけで操作を表す。|icon:plus
+Link Button|リンクに近い見た目の操作。|link:Learn more
+Floating Action Button|内容の上に浮く主要操作。|fab:plus
+Extended FAB|アイコンとラベルを持つ浮動ボタン。|pill:+ Create
+FAB Menu|浮動ボタンから関連操作を展開。|fabmenu
+Split Button|主操作と追加選択を一体化する。|split:Save
+Dropdown Button|押すと選択肢を展開する。|select:Actions
+Toggle Button|押下状態を保持するボタン。|togglebtn:B
+Button Group|関連した複数の操作をまとめる。|group:Edit,Copy
+Segmented Button|複数の選択肢を一列で切り替える。|group:Day,Week,Month
+Loading Button|処理中であることをボタン内に示す。|loadbtn:Saving
+Close Button|画面やパネルを閉じる。|icon:x
+Back Button|前または親の画面に戻る。|icon:back
+Copy Button|値や内容を複製する。|icon:copy
+Share Button|内容を共有する操作に進む。|icon:share
+Favorite Button|好みやお気に入りを登録する。|icon:heart
+Reaction Button|内容への反応を登録する。|pill:+ Like
+Long-press Button|長押しで別の操作を起動する。|hold:Press
+Hold-to-confirm|一定時間押すことで操作を確定する。|hold:Confirm
+Undo / Redo|直前の操作を戻す・やり直す。|group:Undo,Redo
+Destructive Button|削除など注意を要する操作。|outline:Delete
+# ナビゲーション|Navigation|C
+Global Navigation|サイト全体の主要領域を移動する。|navtop:Home,Library,Profile
+Local Navigation|現在の領域内のページを移動する。|sidenav:local
+Top Navigation Bar|上部で主要画面を選ぶ。|navtop:Home,Explore,Help
+Bottom Navigation Bar|画面下部から主要画面へ移動。|navbottom
+Navigation Rail|狭い縦方向の主要画面切替。|rail
+Navigation Drawer|展開できる画面移動用の側面領域。|drawer
+Sidebar|内容の横に階層や移動先を並べる。|sidenav
+Collapsible Sidebar|左右の幅を縮めて表示できる側面領域。|collapse
+App Bar|画面の現在地と操作を示す上部領域。|appbar
+Bottom App Bar|よく使う操作を画面下端に置く。|navbottom:actions
+Toolbar|対象への操作を一列に並べる。|toolbar
+Floating Toolbar|内容の上に浮く操作列。|floatbar
+Tab Bar|同じ階層の領域を切り替える。|tabs:Home,Files,More
+Tabs|関連する別ビューへ切り替える。|tabs:Overview,Info
+Scrollable Tabs|横スクロールする多数のタブ。|tabs:All,New,Popular,More
+Vertical Tabs|縦配置された切り替え項目。|sidenav:tab
+Segmented Control|少数の相互排他的なビュー切替。|group:List,Grid
+Breadcrumb|現在地までの親階層を表すリンク。|crumb:Home,Library,Item
+Pagination|複数ページを番号で移動する。|pages
+Page Control|現在のページを点などで示す。|dots
+Next / Previous Navigation|順序のある前後の項目へ進む。|group:< Prev,Next >
+Step Navigation|段階的な手順の位置を把握する。|steps:1,2,3
+Stepper|複数段階の進行と遷移を示す。|steps:1,2,3,4
+Anchor Navigation|同一ページ内の特定位置へ移動。|sidenav:anchor
+Table of Contents|章や節の見出しから移動。|sidenav:contents
+Scroll Spy|スクロール位置に応じて現在節を示す。|sidenav:active
+Back to Top|長い画面の先頭に戻る。|icon:up
+Jump Navigation|指定箇所や項目へ直接移動する。|select:Jump to
+Path Bar|フォルダや階層の位置を表示する。|crumb:Disk,Files,Work
+Address Bar|URLやパスを入力して移動する。|input:https://
+Browser Tab Strip|開いているウェブページを切り替える。|tabs:Page 1,Page 2,+
+Workspace Switcher|作業領域を切り替える。|select:Workspace
+Account Switcher|利用中のアカウントを切り替える。|select:Account
+Master-detail View|一覧から選択した項目の詳細へ移る。|master
+Navigation Stack|親子階層を画面単位で積み重ねる。|stacknav
+# メニュー|Menus|C
+Navigation Menu|ページ間の移動リンクをまとめる。|menu:Home,Files,Settings
+Hamburger Menu|三本線などから移動先を展開する。|icon:menu
+Dropdown Menu|トリガーの下に選択肢を展開。|menu:Open,Edit,Delete
+Context Menu|対象の周辺に文脈依存操作を表示。|context
+Popup Menu|一時的に表示する選択肢の一覧。|menu:View,Share,Close
+Cascading Menu|選択肢からさらにメニューを展開。|cascade
+Submenu|親メニューの下位選択肢。|menu:Option 1,Option 2
+Menu Bar|常設のコマンド分類。|navtop:File,Edit,View
+Menu Item|メニュー内の一つの選択肢。|row:Open
+Menu Group|関連項目をまとまりとして配置。|menugroup
+Menu Separator|異なるメニュー群を区切る線。|menugroup:line
+Checkable Menu Item|選択状態を保持するメニュー項目。|checkrow:Show grid
+Radio Menu Item|排他的な選択状態を示すメニュー項目。|radiorow:Large
+Overflow Menu|収まりきらない操作をまとめる。|icon:dots
+Action Menu|対象に対する操作を提示する。|menu:Edit,Copy,Move
+Mega Menu|多数の階層リンクを大面積で表示。|mega
+Command Palette|入力でコマンドを検索し実行する。|command
+Action Sheet|下部などに操作の一覧を展開。|bottom:actions
+Radial Menu|中心を囲むように操作を配置。|radial
+Pie Menu|円形の扇形領域から操作を選ぶ。|pie
+Speed Dial|主要操作から追加の浮動操作を展開。|fabmenu
+Text Selection Menu|選択文字に関連する操作を表示。|floatbar:Copy,Paste
+Quick Actions|頻出操作への短いメニュー。|group:Add,Edit
+# 文字入力|Text Inputs|C
+Text Field|一行の文字入力欄。|input:Name
+Filled Text Field|色面上に配置する文字入力欄。|field:Name
+Outlined Text Field|輪郭で囲む文字入力欄。|input:Email
+Textarea|複数行の文章入力欄。|textarea
+Rich Text Editor|書式を付けて文章を編集する。|editor
+Password Input|入力文字を隠す欄。|input:******
+Email Input|電子メールアドレスを入力する。|input:mail@example
+Telephone Input|電話番号の入力欄。|input:090-1234
+URL Input|ウェブアドレスを入力する。|input:https://
+Search Field|検索語を入力する欄。|search
+Number Input|数値だけを入力する欄。|input:123
+Currency Input|金額と通貨を指定する。|input:¥1200
+Percentage Input|割合を入力する欄。|input:75%
+Masked Input|所定の入力形式へ整形する。|input:000-0000
+OTP Input|一時コードを分割して入力する。|otp
+PIN Input|暗証番号の入力欄。|otp:pin
+Input Group|入力欄と補助操作をまとめる。|inputgroup
+Autocomplete|入力内容に合う候補を提示する。|suggest
+Combobox|文字入力と候補選択を兼ねる。|suggest:combo
+Token Input|入力値を独立した単位に変換する。|tokens
+Tag Input|タグを追加・削除する欄。|tokens:tags
+Mention Input|人物やアカウントを候補から指定。|suggest:mention
+Floating Label|入力に合わせてラベルが移動する。|floatlabel
+Inline Edit|表示中の値をその場で編集する。|inline
+Character Counter|入力文字数や上限を示す。|textarea:counter
+Clearable Input|入力を一操作で消去できる。|inputgroup:clear
+Voice Input|発話から文字を入力する。|mic
+Handwriting Input|手書き文字の入力・変換領域。|signature
+# 選択|Selection|C
+Checkbox|独立した選択状態を切り替える。|checkrow:Option
+Tri-state Checkbox|一部選択を含む三状態のチェック。|checkrow:Mixed
+Radio Button|複数候補から一つを選ぶ。|radiorow:Option
+Radio Group|排他的な選択肢をまとめる。|radiolist
+Switch|オンとオフを即時に切り替える。|switch
+Toggle|二つの状態を反転させる。|togglebtn:On
+Select|候補一覧から値を選択する。|select:Option
+Native Select|OS・ブラウザーに委ねる選択欄。|select:Select
+Multi-select|複数の候補を選択する。|multiselect
+Selection List|一覧から項目を選択する。|list:select
+Selection Card|カード全体を選択肢とする。|cards:select
+Checklist|複数項目の完了・選択を確認する。|checklist
+Choice Chip|小さな面で選択肢を表す。|chips:Day,Week
+Filter Chip|絞り込み条件の有効・無効を切替。|chips:All,Open
+Input Chip|入力済みの値を単位として表示。|tokens
+Suggestion Chip|入力や行動の候補を提示する。|chips:Nearby,Today
+Assist Chip|補助的な操作や情報への入口。|chips:+ Add
+Toggle Group|複数のトグル操作をまとめる。|group:B,I,U
+Transfer List|左右の一覧間で項目を移動する。|transfer
+Tree Select|階層構造から値を選択する。|tree:select
+Cascader|親選択に応じて下位候補を選ぶ。|cascade
+Country Selector|国や地域を選択する。|select:Japan
+Language Selector|表示言語を選択する。|select:English
+Emoji Picker|絵文字を一覧から選ぶ。|emoji
+Icon Picker|アイコンを一覧から選ぶ。|iconpicker
+Color Picker|色相や色値から色を指定する。|color
+Color Swatch|定義済みの色を選ぶ。|swatches
+Palette Selector|色の組み合わせを選択する。|swatches:rows
+Font Picker|書体をプレビューしながら選択。|select:Aa Sans
+Rating|評価値を選ぶ。|rating
+Thumb Rating|二択などで評価を伝える。|group:Like,Dislike
+# 数値調整|Value Controls|C
+Slider|連続した値を位置で調整する。|slider
+Range Slider|上限と下限の範囲を調整する。|slider:range
+Vertical Slider|縦軸に沿って値を調整する。|vslider
+Discrete Slider|定められた刻みで値を調整する。|slider:discrete
+Number Stepper|数値を一定量ずつ増減する。|counter
+Quantity Selector|個数を増減する。|counter:2
+Spin Button|入力欄の矢印で値を増減する。|spin
+Rotary Knob|回転角で値を調整する。|dial
+Jog Dial|回転操作で連続位置を移動する。|dial:jog
+Wheel Picker|縦に回転する選択肢から値を選ぶ。|wheel
+Scrubber|時間軸や位置をドラッグして移動。|scrub
+Volume Control|音量値を調整する。|slider:volume
+Brightness Control|表示の明るさを調整する。|slider:bright
+Zoom Control|表示倍率を変更する。|group:-,100%,+
+Opacity Control|不透明度を調整する。|slider:opacity
+Gradient Editor|複数の色停止点を調整する。|gradient
+Curve Editor|曲線の制御点を調整する。|curve
+XY Pad|平面上の二つの値を同時に指定。|xy
+Range Input|数値によって区間を指定する。|group:10,20
+# 日付・時間|Date and Time|C
+Calendar|月・週などの日付を一覧表示する。|calendar
+Mini Calendar|小さなカレンダーから日付を確認。|calendar:mini
+Date Picker|日付を選択する。|calendar:pick
+Date Range Picker|開始日と終了日を選ぶ。|calendar:range
+Date Input|日付を直接入力する。|input:2026/12/23
+Time Picker|時刻を選択する。|wheel:time
+Clock Picker|時計盤上で時刻を指定する。|clock
+Date-time Picker|日付と時刻を一緒に選択する。|datetime
+Month Picker|月を選択する。|calendar:month
+Year Picker|年を選択する。|calendar:year
+Week Picker|週単位で選択する。|calendar:week
+Duration Picker|時間の長さを設定する。|wheel:duration
+Time Zone Selector|基準とする時間帯を選ぶ。|select:Asia/Tokyo
+Scheduling Grid|時間枠の空き状況を表示する。|schedule
+Availability Picker|利用できる時間枠から予約する。|slots
+Recurrence Editor|繰り返し条件を指定する。|checklist:repeat
+Countdown|残り時間を表示する。|timer:02:15
+Stopwatch|経過時間を計測・表示する。|timer:00:42
+Timer|設定した時間を計測する。|timer:05:00
+Digital Clock|数字で時刻を表示する。|timer:15:30
+Analog Clock|針で時刻を表示する。|clock
+World Clock|複数の都市の時刻を表示する。|worldclock
+# コンテナ・レイアウト|Containment and Layout|C
+Card|一つの情報・対象をまとめる面。|card
+Elevated Card|影や高さで背景から区別する面。|card:elevated
+Outlined Card|輪郭で区切るコンテンツ面。|card:outline
+Filled Card|背景の色面で区別するカード。|card:filled
+Panel|情報や操作を格納する領域。|panel
+Surface|別の内容を載せる基礎面。|surface
+Tile|一覧に並ぶ独立した情報面。|cards
+Widget|独立した情報や操作の小さな領域。|widget
+Group Box|関連する操作をまとめて囲む。|fieldset
+Fieldset|関連する入力欄をグループ化する。|fieldset:form
+Accordion|見出しから内容を展開・閉じる。|accordion
+Collapsible|内容の表示・非表示を切り替える。|accordion:one
+Disclosure|詳細情報を必要時に展開する。|accordion:disclosure
+Expansion Panel|展開して詳細を表示するパネル。|accordion:open
+Carousel|複数のコンテンツを順に表示する。|carousel
+Masonry Grid|異なる高さの項目を隙間なく配置。|masonry
+Bento Grid|異なる大きさの区画で情報を構成。|bento
+Grid|行列の規則で要素を配置する。|grid
+Stack|要素を一方向へ順に配置する。|stack
+Spacer|要素間の空間を確保する。|space
+Divider|関連が異なる領域を区切る。|divider
+Separator|隣接する要素間へ境界を設ける。|divider:vertical
+Split View|二つ以上の領域を並べて表示する。|master
+Resizable Panel|領域の境界を動かして幅を調整。|splitter
+Scroll Area|領域内で内容をスクロールする。|scroll
+Scrollbar|表示範囲・位置を示し移動する。|scrollbar
+Sticky Header|スクロール中も上端に残る見出し。|sticky:top
+Sticky Footer|下端に残る情報や操作。|sticky:bottom
+Aspect Ratio Box|指定の縦横比を保持する領域。|aspect
+Scroll Snap|所定位置に吸着するスクロール。|carousel:snap
+# オーバーレイ|Overlays and Presentation|C
+Dialog|作業に関連する独立した一時画面。|dialog
+Modal Dialog|背後の操作を一時的に制限する。|dialog:modal
+Alert Dialog|重要な確認や警告への応答を求める。|dialog:alert
+Confirmation Dialog|実行前に選択を確認する。|dialog:confirm
+Full-screen Dialog|画面全体を使う一時タスク。|fullscreen
+Non-modal Dialog|背後の操作も可能な別ウィンドウ。|floating
+Popover|関連する位置から小さな面を展開。|popover
+Tooltip|対象の短い補足を一時表示する。|tooltip
+Toggletip|押して開閉する補足情報。|popover:info
+Hover Card|ホバーなどで内容を先読み表示。|hover
+Lightbox|画像などを背景から分離して表示。|lightbox
+Bottom Sheet|画面の下側から内容を展開する。|bottom
+Side Sheet|横側から補助内容を展開する。|drawer
+Drawer|出し入れできる補助領域。|drawer:right
+Floating Window|親画面上で移動可能な別領域。|floating
+Popup|独立した一時表示領域。|popover:popup
+Scrim|背後を暗くして前景を強調する。|scrim
+Backdrop|前景の背後を区別する背景面。|scrim
+Backdrop Blur|背後の像をぼかし前景を区別する。|blur
+Picture-in-Picture|映像などを独立した小窓に表示。|pip
+Spotlight Overlay|特定領域だけを目立たせる。|spotlight
+Coach Mark|使用箇所に注釈を表示する。|coach
+Hotspot|説明・遷移の対象位置を示す。|hotspot
+Teaching Bubble|対象に結びつく案内メッセージ。|coach:tip
+# 通知・フィードバック|Feedback|C
+Alert|重要な状態や注意事項を伝える。|alert
+Banner|画面の上部などに継続情報を表示。|banner
+Toast|短時間だけ結果を知らせる通知。|toast
+Snackbar|下部で結果や取り消しを提示する。|snack
+Notification|個別の通知を表示する。|notice
+Notification Center|複数の通知を集約する。|notices
+Notification Badge|未読・要確認の件数などを示す。|badge:2
+Inline Message|操作対象の近くに結果を表示する。|alert:inline
+Error Message|失敗と修正の必要性を伝える。|alert:error
+Success Message|完了した結果を伝える。|alert:success
+Warning Message|注意すべき状態を伝える。|alert:warning
+Info Message|関連する短い情報を提示する。|alert:info
+Callout|特定の情報を本文から区別する。|alert:callout
+Validation Message|入力値の問題や条件を示す。|validation
+Error Summary|複数の入力エラーをまとめる。|list:error
+Status Indicator|対象の状態を簡潔に表示する。|status:Ready
+Status Dot|状態を小さな点で表示する。|status:Online
+Connection Indicator|接続状態を示す。|signal
+Offline Indicator|オフライン状態を表示する。|status:Offline
+Undo Bar|直前の操作を取り消す入口。|snack:undo
+Permission Prompt|機能や情報へのアクセス許可を求める。|dialog:permission
+Update Banner|更新や変更の存在を知らせる。|banner:update
+# 読み込み・進捗|Loading and Progress|C
+Linear Progress|進捗を直線の長さで示す。|progress
+Circular Progress|進捗を円弧で示す。|ring
+Progress Ring|円周の割合で達成度を表す。|ring:75
+Spinner|回転を想起させ処理中を示す。|spinner
+Loading Indicator|一定の形や動きで待機を示す。|spinner:dots
+Skeleton|読み込み前に最終形の骨格を示す。|skeleton
+Shimmer|読み込み中の表面変化を示す。|skeleton:shimmer
+Indeterminate Progress|完了率が不明な処理を示す。|progress:indeterminate
+Buffered Progress|先読み済み部分も含めて表示。|progress:buffer
+Activity Indicator|進行中の動作を短く示す。|spinner
+Pull-to-refresh Indicator|引き下げ更新の状態を示す。|refresh
+Refresh Control|内容の再取得操作を示す。|icon:refresh
+Upload Progress|送信中のファイル進捗を示す。|progress:upload
+Download Progress|取得中のデータ進捗を示す。|progress:download
+Step Progress|段階の達成状態を表示する。|steps:1,2,3
+Streaming Indicator|部分的に内容が届く状態を示す。|code:stream
+Splash Screen|起動中に表示する画面。|fullscreen:splash
+Loading Screen|読み込みが終わるまで表示する。|fullscreen:loading
+Processing Overlay|処理が終わるまで操作を抑える。|scrim:processing
+Task Queue|待機・実行状況を順に示す。|list:queue
+# データ表示|Data Display|C
+List|項目を縦方向に並べる。|list
+List Item|一覧の一つの情報単位。|row:Item
+Grouped List|関連項目を区分して並べる。|groupedlist
+Description List|用語や鍵と説明を対応させる。|kv
+Virtual List|表示範囲の項目を中心に描画する。|scroll
+Expandable List|各項目の詳細を展開できる。|accordion
+Table|情報を行と列で表示する。|table
+Data Table|並び替えなどを伴う表形式の一覧。|table:sort
+Data Grid|セル単位の高度な操作を伴う表。|table:grid
+Tree Grid|階層と表形式を組み合わせる。|table:tree
+Pivot Table|集計軸を入れ替えて比較する表。|table:pivot
+Spreadsheet|セルに値や式を編集する表。|sheet
+Tree View|親子関係を階層として表示する。|tree
+Outline View|階層化した文書構造を表示する。|tree:outline
+Timeline|時系列の出来事を順に提示する。|timeline
+Activity Feed|新しい活動を順に表示する。|feed
+News Feed|記事などを連続して表示する。|feed:news
+Comment Thread|コメントと返信の関係を示す。|thread
+Kanban Board|進行状態ごとに項目を配置する。|kanban
+Gantt Chart|タスクと期間の関係を示す。|gantt
+Schedule Board|時刻や対象ごとの予定を並べる。|schedule
+Statistic Card|一つの数値と文脈をまとめる。|stat
+KPI Card|業績指標の値を提示する。|stat:kpi
+Leaderboard|順位と対象を表示する。|rank
+Comparison Table|対象の特徴を項目ごとに比較する。|table:compare
+Key-value List|属性名と値を対で表示する。|kv
+Detail View|選択した一つの対象の情報を示す。|detail
+Property Grid|編集対象の属性と値を一覧化する。|kv:editable
+Card Grid|複数対象をカードで一覧表示する。|cards
+File List|ファイルやフォルダを一覧表示する。|files
+Contained List|ひとまとまりの範囲に一覧を収める。|list:contained
+# 識別・メタデータ|Identity and Metadata|C
+Avatar|人物や主体を表す小さな画像。|avatar
+Avatar Group|複数人物の画像を重ねて表示。|avatars
+Profile Card|人物の名前と主要情報をまとめる。|profile
+Badge|例外・状態・件数などを識別する。|badge:New
+Tag|内容に付与された分類語。|chips:Design,UI
+Chip|小さな情報や操作のまとまり。|chips:Item
+Pill|丸い輪郭を持つ短い情報面。|pill:Label
+Label|対象の名称を示す文字。|label:Name
+Status Badge|処理や対象の状態を表示する。|badge:Done
+Presence Indicator|在席や接続を示す。|avatar:presence
+Verification Badge|検証済みの主体を識別する。|avatar:verified
+Counter Badge|未読や通知数を提示する。|badge:8
+Category Label|分類名を簡潔に表示する。|text:Components
+Timestamp|特定の時刻や日付を表示する。|text:15:30
+Relative Time|現在からの経過時間を表す。|text:2 min ago
+Hashtag|話題を識別するタグ。|link:#design
+Mention|人・アカウントへの参照。|link:@name
+User Handle|アカウントの識別名。|text:@user
+Metadata Row|補足属性を同じ行に整理する。|kv:one
+# チャート|Charts and Visualization|C
+Line Chart|量の推移を折れ線で示す。|chart:line
+Area Chart|推移と面積による量を示す。|chart:area
+Bar Chart|カテゴリ別の量を棒で比較する。|chart:bar
+Stacked Bar Chart|棒の内訳と合計を表示する。|chart:stacked
+Grouped Bar Chart|グループ別の量を並列比較する。|chart:grouped
+Horizontal Bar Chart|横棒でカテゴリ別の量を比較。|chart:hbar
+Pie Chart|合計に占める構成比を扇形で示す。|chart:pie
+Donut Chart|構成比を中央が空いた円で示す。|chart:donut
+Scatter Plot|二変数の分布を点で示す。|chart:scatter
+Bubble Chart|点の大きさで第三の値も示す。|chart:bubble
+Histogram|階級ごとの頻度を連続棒で示す。|chart:hist
+Heatmap|色の濃さで値の分布を示す。|chart:heat
+Calendar Heatmap|日ごとの強度をカレンダーに示す。|chart:calheat
+Radar Chart|複数指標の比較を放射軸で示す。|chart:radar
+Gauge|範囲内の値を計器状に表示する。|chart:gauge
+Meter|基準範囲内の測定値を表示する。|progress:meter
+Sparkline|小さい領域に推移を提示する。|chart:spark
+Treemap|構成の大きさを矩形面積で示す。|chart:treemap
+Sunburst Chart|階層構造を同心円で示す。|chart:sunburst
+Waterfall Chart|増減の累積過程を示す。|chart:waterfall
+Funnel Chart|段階ごとの残存量を示す。|chart:funnel
+Sankey Diagram|流れの量を線の太さで示す。|chart:sankey
+Chord Diagram|カテゴリ間の関係を円周上で示す。|chart:chord
+Candlestick Chart|始値・終値・高値・安値を示す。|chart:candle
+Box Plot|四分位と分布範囲を示す。|chart:box
+Violin Plot|分布の密度と形を示す。|chart:violin
+Error Bar Chart|値と不確実性の幅を示す。|chart:error
+Bullet Chart|実績を目標・基準と比較する。|chart:bullet
+Network Graph|ノード間の関係を線で表す。|chart:network
+Force-directed Graph|関係の配置を力学的に整理する。|chart:network
+Relationship Diagram|対象間の関連と方向を示す。|chart:flow
+Choropleth Map|地域面の濃淡で値を表示する。|chart:choropleth
+Contour Map|等値線で量の分布を示す。|chart:contour
+3D Surface Chart|二つの軸上の量を面で表現する。|chart:surface
+Chart Legend|系列や色・記号の意味を示す。|legend
+Chart Crosshair|グラフ上の参照位置を示す。|chart:crosshair
+Chart Tooltip|注目点の値を表示する。|chart:tooltip
+Data Brush|グラフ範囲を選択する。|chart:brush
+Range Navigator|大きな系列の表示区間を調整。|chart:navigator
+# 検索・整理|Search and Filtering|C
+Search Bar|検索語を入力して検索する入口。|search
+Global Search|全領域を対象に検索する。|command
+Search Overlay|検索に集中する一時的な前景。|dialog:search
+Instant Search|入力に追従して結果を表示する。|suggest
+Search Suggestions|関連語や入力補完候補を示す。|suggest
+Recent Searches|直近の検索語を一覧表示する。|list:recent
+Search History|過去に実行した検索を参照する。|timeline
+Search Results|一致項目を順に表示する。|results
+Faceted Search|複数属性による絞り込みを用意。|filter
+Advanced Search|検索条件を詳細に指定する。|form
+Filter Bar|現在の絞り込み条件を並べる。|chips:Type,Date
+Filter Panel|複数の絞り込み条件を設定する。|filter
+Sort Menu|項目の並び順を選択する。|menu:Newest,Name
+Sortable Column Header|表の列見出しから順序を変更。|table:sort
+Query Builder|条件式を組み合わせて作成する。|query
+Filter Builder|絞り込みの論理条件を作成する。|query:filter
+Saved Filters|保存した条件を再利用する。|list:saved
+Search Highlight|一致する部分を強調表示する。|highlight
+Spotlight Search|入力と結果に集中する検索画面。|command
+View Switcher|一覧・グリッド等の表示形式を変える。|group:List,Grid
+# メディア|Media|C
+Image|静止画像を表示する。|image
+Image Gallery|複数画像を一覧表示する。|gallery
+Image Viewer|画像を大きく閲覧する。|lightbox
+Video Player|映像を再生・操作する。|video
+Audio Player|音声を再生・操作する。|audio
+Mini Player|移動中も使える小型プレイヤー。|audio:mini
+Media Controller|再生機器などを制御する操作面。|media
+Playback Controls|再生・停止・送りなどの操作。|media
+Play / Pause Button|再生と一時停止を切り替える。|icon:play
+Seek Bar|再生位置を確認・調整する。|scrub
+Media Timeline|再生位置と時間の関係を表示する。|timeline:media
+Playlist|再生する項目の一覧。|list:music
+Playback Queue|これから再生する順序を示す。|list:queue
+Waveform|音声信号の振幅を表示する。|wave
+Spectrum Analyzer|周波数別の強度を表示する。|chart:bar
+Equalizer|周波数帯ごとに音量を調整する。|equalizer
+Lyrics View|歌詞を時系列に沿って表示する。|lyrics
+Subtitle Viewer|音声・映像に対応した字幕を表示。|video:subtitle
+Thumbnail|内容を代表する縮小画像。|image:thumb
+Poster|再生前に代表画像を表示する。|image:poster
+Full-screen Control|表示領域を全画面に切り替える。|icon:expand
+Playback Speed Selector|再生速度を設定する。|select:1.0x
+Chapter Selector|章や区間を指定して再生する。|list:chapters
+Quality Selector|映像などの品質を選択する。|select:1080p
+Picture-in-Picture Control|映像を小窓へ切り替える操作。|pip
+Image Comparison Slider|画像二枚を境界で比較する。|imagecompare
+360° Viewer|周囲を回して眺める画像表示。|sphere
+Document Viewer|文書をページ単位で閲覧する。|doc
+PDF Viewer|PDFページを閲覧・移動する。|doc:pdf
+# ファイル・データ転送|Files and Transfer|C
+File Picker|保存されたファイルから選択する。|filepicker
+File Input|対象ファイルを指定する入力欄。|inputgroup:file
+File Upload|ファイルを転送する操作。|upload
+Drop Zone|ドラッグしたファイルの受け口。|dropzone
+Attachment|添付ファイルを参照する要素。|filecard
+File Card|一つのファイル情報をまとめる。|filecard
+File Preview|開く前にファイル内容を確認する。|doc
+File Explorer|ファイル階層を閲覧・操作する。|master:files
+Folder Tree|フォルダの親子階層を表示する。|tree:folder
+File Grid|ファイルをアイコンなどで一覧化。|gallery:files
+File Icon|ファイル種別や個体を識別する。|file
+Folder Selector|保存先のフォルダを選ぶ。|tree:select
+Rename Input|ファイル名称を編集する。|input:report.pdf
+Transfer Queue|転送予定と状況をまとめる。|list:queue
+Upload Queue|アップロード中の複数項目を管理。|list:upload
+Download Manager|取得中・済みのファイルを管理。|list:download
+Clipboard Manager|コピーした内容の履歴を表示する。|list:clipboard
+Storage Usage Bar|記憶領域の使用状況を示す。|progress:storage
+File Version History|ファイルの過去版を参照する。|timeline
+# フォーム・手続き|Forms and Workflows|P
+Form|複数項目に情報を入力する。|form
+Form Field|ラベル・入力欄・状態をまとめる。|floatlabel
+Form Group|関連する入力項目をまとめる。|fieldset
+Form Section|長いフォームを意味で区分する。|form:section
+Multi-step Form|入力手順を複数段階に分ける。|wizard
+Wizard|手順を案内しながら完了まで進める。|wizard
+Dynamic Form|条件に応じて入力項目が変わる。|form:dynamic
+Repeating Field|同種の入力欄を増減できる。|form:repeat
+Questionnaire|質問項目に順番に回答する。|radiolist
+Survey|複数の質問から意見を収集する。|form:survey
+Poll|候補への投票と結果を表示する。|poll
+Quiz|問題と回答選択を提示する。|radiolist:quiz
+Signature Pad|自由筆跡で署名を入力する。|signature
+CAPTCHA|人間の操作などを確認する手段。|checkrow:Human
+Consent Checkbox|同意の意思を明示する。|checkrow:I agree
+Address Form|住所を複数の項目で入力する。|form:address
+Verification Form|確認用の値を入力する。|otp
+Review Step|確定前に入力内容を確認する。|kv:review
+Confirmation Screen|手続きの結果を表示する。|success
+Progress Tracker|手順の達成状況を追跡する。|steps:1,2,3,4
+# コミュニケーション|Communication|C
+Chat Bubble|一件の発言を会話面で表示する。|bubble
+Message Composer|発言を編集・送信する入力域。|compose
+Message List|会話内の発言を順に表示する。|chat
+Conversation List|会話相手やスレッドを一覧表示。|conversation
+Thread|返信を元発言と関連付ける。|thread
+Reply Preview|返信対象を短く引用表示する。|reply
+Message Attachment|会話に添付された内容を示す。|filecard
+Reaction Picker|リアクション候補を選択する。|emoji
+Emoji Reaction|発言への反応を表示する。|chips:+1,Like
+Sticker Picker|スタンプ画像から選択する。|gallery:sticker
+Typing Indicator|相手が入力中であることを示す。|dots:typing
+Read Receipt|メッセージの到達・既読状態。|status:Read
+Voice Message|録音音声を会話内から再生する。|audio:voice
+Audio Recorder|録音開始・停止を操作する。|record
+Call Controls|通話の音声・映像・終了を操作。|media:call
+Video Call Grid|通話参加者の映像を並べる。|gallery:call
+Participant List|通話や会議の参加者を表示する。|conversation
+Screen Sharing Indicator|画面共有状態を知らせる。|status:Sharing
+Contact Card|連絡先と操作入口をまとめる。|profile
+Unread Divider|未読と既読の境界を示す。|divider:unread
+Inbox|受信した情報や会話を一覧表示。|conversation
+# AIインターフェース|AI Interfaces|P
+AI Chat|AIとの対話と回答を表示する。|chat:ai
+Prompt Input|AIへの指示を入力する。|compose:prompt
+Prompt Suggestions|指示文の候補を提示する。|chips:Explain,Write
+Model Selector|使用するモデルを選ぶ。|select:Model
+Mode Selector|応答や処理の種類を選ぶ。|group:Fast,Deep
+Thinking Indicator|応答準備中であることを伝える。|dots:thinking
+Reasoning Summary|処理の要約や進行を表示する。|accordion:summary
+Streaming Response|生成中の文章を順次表示する。|code:stream
+Token Counter|使用量や制限を数値で示す。|stat:tokens
+Citation|回答の根拠への参照を表示する。|link:Source
+Reference Card|出典や参照先の要約を示す。|card:reference
+Artifact Preview|生成された成果物を閲覧する。|doc:artifact
+Tool Call Status|外部機能の実行状態を提示する。|status:Running
+Agent Activity|エージェントの活動を表示する。|timeline
+Agent Status|エージェントの現在状態を示す。|status:Working
+Task Plan|作業の予定手順を一覧表示する。|checklist:plan
+Execution Trace|処理段階と結果を順に表示する。|timeline:trace
+Approval Request|利用者に操作の承認を求める。|dialog:approval
+Conversation Branch|会話の別の分岐へ移動する。|tree:branch
+Regenerate Button|別の回答を生成する操作。|icon:refresh
+Response Feedback|回答への評価を送る操作。|group:Good,Bad
+AI Autocomplete|入力内容の候補を生成する。|suggest
+Inline AI Editor|選択中の内容をAIで編集する。|floatbar:Rewrite
+Generation Canvas|生成画像・成果物を試覧する。|gallery
+Voice Conversation|音声で対話する画面。|wave:voice
+# アカウント・セキュリティ|Account and Security|P
+Login Form|アカウントへのログイン画面。|login
+Sign-up Form|アカウントを新規作成する。|form:signup
+Password Strength Meter|パスワードの強さを示す。|progress:strength
+Passkey Prompt|パスキーの利用を求める。|dialog:passkey
+Biometric Prompt|生体認証操作を案内する。|biometric
+Two-factor Authentication|追加の本人確認を行う。|otp
+Security Key Prompt|セキュリティキーの使用を案内。|dialog:key
+Device Verification|端末の本人確認を行う。|dialog:device
+Session Manager|ログイン中の端末や接続を管理。|list:sessions
+Permission Selector|アクセス可能な範囲を選ぶ。|checklist:permission
+Access Control Matrix|役割と権限を表で対応付ける。|table:access
+Privacy Settings|個人情報の扱いを選ぶ画面。|settings
+Cookie Consent|Cookie等の利用条件に同意する。|banner:consent
+Lock Screen|認証まで利用を制限する画面。|lock
+Account Recovery|ログイン手段を回復する手続き。|wizard
+Security Status|安全性に関する状態表示。|status:Protected
+# EC・決済|Commerce and Payment|P
+Product Card|商品と価格などを表示する。|product
+Product Gallery|商品の複数画像を比較する。|gallery
+Product Variant Selector|商品の色・型などを指定する。|swatches
+Size Selector|衣類等のサイズを選ぶ。|group:S,M,L
+Price Tag|価格を視覚的に提示する。|stat:price
+Discount Marker|適用される値引きを表示する。|badge:10%
+Stock Indicator|販売可能な数量・在庫を示す。|status:In stock
+Shopping Cart|選択した購入品をまとめる。|cart
+Cart Drawer|購入品を側面パネルで確認する。|drawer:cart
+Cart Item|購入予定の一つの商品と数量。|cartitem
+Order Summary|注文内容と合計金額を確認する。|kv:order
+Checkout|配送や決済を経て購入へ進む。|wizard:checkout
+Payment Method Selector|支払手段を選択する。|radiolist:payment
+Credit Card Input|決済カード情報の入力領域。|form:card
+Coupon Input|割引コードを指定する。|inputgroup:coupon
+Shipping Option|配送方法と条件を選ぶ。|radiolist:shipping
+Delivery Tracker|配送過程の現在位置を示す。|steps:1,2,3
+Order Status Timeline|注文処理の経過を時系列表示。|timeline
+Receipt|取引明細と合計を表示する。|receipt
+Invoice|請求先・明細・金額を示す文書。|receipt:invoice
+Ticket|入場・利用の権利と情報を示す。|ticket
+Loyalty Card|ポイントや会員情報を表示する。|card:loyalty
+Digital Wallet|支払手段やパスを格納する。|wallet
+Barcode|機械読み取り用の線状符号。|barcode
+QR Code|二次元の機械読み取り符号。|qr
+# 地図・位置・移動|Maps and Location|C
+Map View|地理情報を地図上に表示する。|map
+Map Pin|特定の場所を地図上に示す。|map:pin
+Map Marker|位置や対象に記号を配置する。|map:marker
+Marker Cluster|密集する地点をまとめて表示。|map:cluster
+Map Popup|地点の詳細を地図上に展開する。|map:popup
+Compass|地図や端末の向きを示す。|compass
+Scale Bar|地図上の距離尺度を示す。|map:scale
+Current Location|利用者の現在位置を示す。|map:location
+Map Layer Selector|背景・交通などの情報層を切替。|layers
+Route Line|複数地点を結ぶ経路を表示する。|map:route
+Route Selector|複数経路から移動方法を選択する。|radiolist:route
+Directions Panel|道順を手順で表示する。|timeline:route
+Turn-by-turn Navigation|次の移動方向を案内する。|routearrow
+Navigation HUD|視界に重ねて方向や状況を示す。|hud:route
+Street View|道路周辺を視点移動で閲覧する。|sphere:street
+Geofence|地理的な範囲の境界を示す。|map:zone
+Floor Map|建物の階・室配置を示す。|floor
+Indoor Navigation|建物内部の経路を案内する。|floor:route
+# 編集・制作|Creative Editors|C
+Canvas|作品や情報を自由配置する作業面。|canvas
+Artboard|出力対象となる作業面の枠。|canvas:artboard
+Selection Box|選択中の領域や対象の境界を示す。|bounds
+Bounding Box|対象を囲む外接領域を表示する。|bounds
+Resize Handle|選択対象のサイズを調整する点。|bounds:resize
+Rotation Handle|対象を回転させる操作点。|bounds:rotate
+Transform Controls|位置・回転・寸法を調整する。|kv:transform
+Layer Panel|重なり順の要素を一覧表示する。|layers
+Layer Tree|グループを含むレイヤー階層。|tree:layer
+Property Inspector|選択対象の属性を確認・編集する。|kv:inspector
+Ruler|位置や寸法を目盛りで示す。|ruler
+Guide|配置の基準線を表示する。|guides
+Grid Overlay|整列のための格子を重ねる。|grid:overlay
+Snap Indicator|吸着位置や整列先を示す。|guides:snap
+Crop Tool|画像の使用範囲を指定する。|crop
+Color Adjustment Panel|色や明るさなどを調整する。|equalizer:color
+Brush Selector|筆の種類を選択する。|list:brush
+Brush Size Control|描画ブラシの大きさを調整する。|slider:brush
+Tool Palette|制作道具を素早く切り替える。|rail:tools
+Pen Tool Control|曲線を点と方向線で編集する。|curve
+Node Editor|ノードと接続を追加・変更する。|chart:network
+Bezier Handle|曲線の接線方向と長さを調整。|curve:handle
+Keyframe|時間軸上の変化点を示す。|keyframe
+Animation Timeline|時間と複数の変化点を管理する。|gantt:animation
+Video Editing Timeline|映像素材の時間配置を編集する。|tracks:video
+Audio Track|音声素材を時間軸上に表示する。|tracks:audio
+Track Header|一つのトラックの名称や操作。|row:Track 1
+Playhead|編集時間の現在位置を示す。|tracks:playhead
+Clip|切り出したメディア素材の単位。|tracks:clip
+Curve Graph|アニメーション値の時間変化。|curve
+History Panel|編集操作履歴を表示する。|timeline
+Minimap|広い作業面の縮小位置を示す。|minimap
+Zoom Navigator|広い表示面の倍率・範囲を調整。|minimap:zoom
+Alignment Controls|対象の基準位置を揃える。|align
+Distribution Controls|対象間の間隔を調整する。|align:distribute
+# 開発者向けUI|Developer Tools|C
+Code Block|ソースコードを等幅で表示する。|code
+Code Editor|ソースコードを編集する。|code:editor
+Syntax Highlighter|構文の種類を視覚的に区別する。|code:syntax
+Diff Viewer|変更前後の差分を表示する。|diff
+Terminal|コマンドと実行結果を表示する。|terminal
+Console|実行時のメッセージを確認する。|terminal:console
+Log Viewer|ログを順に検索・閲覧する。|list:log
+Stack Trace|エラー時の呼び出し関係を示す。|tree:trace
+JSON Viewer|構造化データを階層表示する。|tree:json
+XML Viewer|要素の階層を表示する。|tree:xml
+Markdown Editor|Markdown形式の文章を編集。|editor:markdown
+Markdown Preview|記述内容を文章として表示する。|doc:markdown
+Element Inspector|画面要素の構造や属性を調べる。|master:inspect
+Element Tree|要素の親子階層を表示する。|tree
+Network Monitor|通信要求と状態を観察する。|table:network
+Request Builder|送信する要求内容を設定する。|form:request
+Response Viewer|通信結果を確認する。|code:response
+Variable Inspector|変数名と値を観察する。|kv:variable
+Breakpoint Indicator|実行を停止する位置を示す。|code:break
+Line Number|コードの行位置を示す。|code:line
+Code Completion|入力中のコード候補を提示する。|suggest:code
+Keyboard Shortcut|キー操作の組み合わせを示す。|keys
+Shortcut Editor|割り当てるキー操作を変更する。|keys:edit
+Build Status|生成・構築の実行結果を示す。|status:Passed
+Debug Toolbar|実行・停止・ステップ操作をまとめる。|toolbar:debug
+Performance Waterfall|処理の開始・終了を時間軸で示す。|gantt:network
+# OS・ウィンドウ|System UI|P
+Home Screen|アプリや機能への入口を並べる。|home
+App Icon|アプリを識別・起動する図記号。|appicon
+App Launcher|アプリを探して起動する一覧。|home:launcher
+App Library|アプリを整理した一覧画面。|home:library
+Live Activity|進行中の出来事を継続表示する。|widget:live
+Dynamic Island|上部の領域で進行中の情報を示す。|island
+Control Center|端末操作をまとめた制御面。|controls
+Quick Settings|頻出設定を短い動線で操作する。|controls
+Notification Shade|端末通知をまとめて閲覧する。|notices
+Virtual Keyboard|画面上のキーから入力する。|keyboard
+Numeric Keypad|数字を中心に入力するキー配置。|keypad
+Candidate Bar|入力変換候補を一列で提示。|chips:Yes,You
+Text Selection Handle|文字選択範囲を調整する点。|textselect
+Magnifier|対象の一部を拡大して確認する。|magnifier
+App Switcher|実行中アプリの間を移動する。|carousel:apps
+Recent Apps|最近使用したアプリを表示する。|carousel:apps
+Multitasking View|複数作業面を管理・切替する。|master:multi
+Split Screen|画面を分割して複数作業を行う。|splitter
+System Search|端末上の内容や機能を探す。|command
+System Dialog|端末レベルの確認や設定を表示。|dialog:system
+Share Sheet|共有先と共有操作を選択する。|bottom:share
+Print Dialog|印刷対象と条件を設定する。|form:print
+Open / Save Dialog|ファイルを開く・保存する場所を選ぶ。|filepicker
+Window|独立して移動・操作できる画面。|window
+Title Bar|ウィンドウ名と操作を表示する。|appbar:window
+Window Controls|閉じる・最小化・拡大の操作。|group:-,□,x
+Window Snap|指定位置へウィンドウを整列。|snap
+Snap Layout|ウィンドウの配置候補を提示。|snap:options
+Desktop|作業全体の基礎となる画面。|desktop
+Desktop Icon|ファイルやアプリへの入口。|file
+Dock|アプリ起動や切替の常設領域。|dock
+Taskbar|開いているアプリ等を表示する。|dock:task
+System Tray|端末状態や常駐機能の領域。|status:Tray
+Menu Extra|メニューバー上の補助機能。|toolbar:menu
+Lock Screen Widget|ロック画面上の情報要素。|widget:lock
+Status Bar|時刻・接続などの端末状態。|statusbar
+Settings List|設定項目を階層で開く一覧。|settings
+# ジェスチャー・入力支援|Gestures and Interaction|F
+Drag Handle|ドラッグできる箇所を示す。|handle
+Drag and Drop|対象を移動先へ落として配置。|drag
+Sortable List|項目の順番をドラッグで変える。|list:sort
+Reorder Control|並び順の変更を操作する。|handle
+Swipe Action|横方向のスワイプから操作を出す。|swipe
+Swipe to Delete|横スワイプで削除操作へ進む。|swipe:delete
+Swipe Navigation|スワイプで別画面・項目へ移動。|swipe:nav
+Pinch to Zoom|二本指の間隔で倍率を変える。|pinch
+Long Press Menu|長押しで操作候補を表示する。|context
+Double Tap|二度タップで操作を起動する。|tap:2
+Pull to Refresh|下へ引いて内容を更新する。|refresh
+Overscroll|スクロール端で余剰移動を示す。|scroll:overscroll
+Rubber Band Effect|端で伸縮する反応を表現する。|scroll:rubber
+Edge Swipe|画面端からのスワイプで遷移。|swipe:edge
+Marquee Selection|矩形の範囲で複数対象を選ぶ。|bounds:multi
+Multi Selection|複数対象を同時に選択する。|cards:select
+Haptic Feedback|振動などで操作結果を伝える。|haptic
+Gesture Indicator|使用可能なジェスチャーを示す。|tap
+Pointer Cursor|指示位置や操作の種類を示す。|cursor
+Cursor Tooltip|指示位置の近くに補足を表示。|tooltip:cursor
+# アクセシビリティ|Accessibility|F
+Focus Ring|キーボード等の操作対象を明示する。|focus
+Skip Link|繰り返し領域を飛ばして本文へ移動。|link:Skip to content
+Accessible Name|支援技術が対象を識別する名称。|label:Name
+Live Region|変化した状態を支援技術に通知。|status:Updated
+Accessible Description|対象の追加説明を関連付ける。|label:Description
+Focus Trap|一時画面内に操作対象を限定する。|dialog:focus
+Focus Order|操作対象の順序を定義する。|steps:1,2,3
+Keyboard Navigation|キーから対象間を移動する。|keys:arrows
+High Contrast Mode|高い視覚的対比で情報を示す。|contrast
+Text Size Control|読みやすさに応じ文字を拡大する。|group:A-,A+
+Reduced Motion Setting|動きの強さを調整する。|switch
+Screen Reader Rotor|支援技術で分類別に項目を移動。|wheel:reader
+Accessible Touch Target|十分な接触範囲を確保する。|focus:target
+Captions|音声内容をテキストで表示する。|video:subtitle
+Audio Description Control|映像の音声による説明を選択。|switch:audio
+Assistive Menu|補助操作を一覧表示する。|menu:Tap,Scroll
+Switch Control Scanner|入力支援で対象を順に示す。|focus:scan
+# インタラクション状態|Interaction States|F
+Default State|通常時の見た目。|button:Default
+Hover State|ポインターが対象に乗った状態。|tonal:Hover
+Pressed State|操作中に押されている状態。|button:Pressed
+Active State|現在操作対象となる状態。|tabs:Active,Other
+Selected State|現在選択された状態。|checkrow:Selected
+Checked State|チェックが入っている状態。|checkrow:Checked
+Unchecked State|チェックされていない状態。|checkrow:Off
+Disabled State|使用できない状態。|disabled
+Read-only State|参照のみ可能で編集できない状態。|input:Read only
+Focused State|キー入力などの対象となる状態。|focus
+Invalid State|入力が条件に合わない状態。|validation
+Mixed State|部分的に選択された状態。|checkrow:Mixed
+Expanded State|内容を展開している状態。|accordion:open
+Collapsed State|内容を閉じている状態。|accordion:one
+Dragged State|対象を移動操作している状態。|drag
+Drop Target State|移動対象を受け入れる場所。|dropzone
+Loading State|内容の準備が進行中の状態。|skeleton
+Empty State|表示すべき内容がまだない状態。|empty
+No Results State|検索条件に一致しない状態。|empty:search
+Error State|処理が正常に完了しない状態。|alert:error
+Success State|処理が完了した状態。|success
+Offline State|通信できない状態。|status:Offline
+Permission Denied State|必要なアクセス権がない状態。|lock
+Maintenance State|一時的に利用できない状態。|status:Maintenance
+First-use State|初回利用時の開始状態。|empty:start
+End of List|一覧の末尾に達した状態。|list:end
+# 基礎要素・外観|Foundations and Materials|F
+Typography Scale|目的ごとの文字サイズ階層。|type
+Font Weight|文字の太さによる区別。|type:weight
+Line Height|行間による読みやすさの設計。|type:line
+Letter Spacing|文字同士の間隔。|type:spacing
+Iconography|意味を図記号で表す体系。|iconpicker
+Spacing Scale|間隔の段階的な基準。|space:scale
+Layout Grid|配置の基準となる格子。|grid:overlay
+Breakpoints|画面幅に応じた配置の切替。|responsive
+Border|対象の境界を線で示す。|surface:border
+Corner Radius|角の丸みを定義する。|radius
+Shape Morphing|形状の変化で状態を表す。|morph
+Elevation|面の前後関係や高さを示す。|card:elevated
+Shadow|物体や面の奥行きを示す影。|card:elevated
+Opacity|背景の透け方を調整する。|slider:opacity
+Blur|内容の視覚的な細部をぼかす。|blur
+Liquid Glass Material|屈折・透過表現による機能面。|glass
+Glassmorphism|透ける面を用いた視覚表現。|glass:frost
+Color Palette|使用する色の集合。|swatches
+Semantic Color|状態や役割に結び付く色。|swatches:meaning
+Dynamic Color|文脈に合わせ変化する配色体系。|swatches:dynamic
+Design Token|設計値を一貫して管理する単位。|kv:token
+Light Theme|明るい背景を基調とした外観。|theme:light
+Dark Theme|暗い背景を基調とした外観。|theme:dark
+Text Direction|文字方向や配置の規則。|type:direction
+Transition|状態や画面間を時間的に接続。|morph:transition
+Easing|移動速度の時間的変化。|curve:ease
+Spring Motion|ばねに似た運動で変化を表す。|curve:spring
+Skeleton Layout|完成時の配置を先に保持する。|skeleton
+# ゲーム向けUI|Game Interface|P
+HUD|プレイ中に必要な状態を重ねる。|hud
+Health Bar|体力や耐久の残量を示す。|progress:HP
+Stamina Bar|行動可能な体力の残量を示す。|progress:SP
+Mana Bar|能力使用に必要な資源を示す。|progress:MP
+Experience Bar|次の成長段階への進捗を示す。|progress:XP
+Level Indicator|キャラクターの現在段階。|stat:Lv 5
+Score Counter|ゲームの得点を示す。|stat:1200
+Combo Counter|連続成功などの回数を表示。|stat:x 5
+Crosshair|視点や狙いの中心を表示する。|crosshair
+Game Minimap|プレイエリアの縮小地図。|minimap
+Inventory Grid|所持アイテムを枠ごとに並べる。|inventory
+Item Slot|一つのアイテムを格納する枠。|inventory:one
+Equipment Slot|装備の部位と内容を表示する。|inventory:equip
+Hotbar|頻出アイテムや能力の操作列。|inventory:bar
+Skill Tree|能力の習得関係を階層表示。|chart:network
+Quest Tracker|現在の目標を確認する。|checklist:quest
+Achievement|達成した実績を表示する。|badge:Cleared
+Dialogue Box|登場者の発言を表示する。|bubble:dialogue
+Dialogue Choice|会話中の回答候補を選ぶ。|menu:Option A,Option B
+Character Selector|操作対象のキャラクターを選ぶ。|gallery:characters
+Character Status|能力値や状態を表示する。|detail
+Damage Indicator|受けた・与えた影響を表示する。|stat:-10
+Cooldown Indicator|次の使用までの残り時間。|ring:cooldown
+Virtual Joystick|平面方向を指定する操作。|joystick
+D-pad|上下左右の方向を操作する。|dpad
+Controller Button Prompt|対応するコントローラーキーを示す。|keys:game
+Pause Menu|プレイの一時停止中の操作一覧。|menu:Resume,Settings
+Matchmaking Screen|参加者の検索や待機を表示。|spinner
+Spectator Controls|観戦時の視点や対象を切り替える。|group:Prev,Next
+Game Lobby|参加者と開始条件を表示する。|conversation
+Reward Screen|達成に伴う報酬を提示する。|cards:reward
+# 飲食店・業務端末|Restaurant and POS|P
+Product Order Grid|注文可能な商品を一覧表示する。|inventory:product
+Category Rail|商品カテゴリを切り替える。|sidenav:category
+Table Floor Plan|座席の配置や状態を表示する。|floor:tables
+Table Card|卓単位で人数や利用状態を示す。|card:table
+Order Ticket|注文内容と数量をまとめる。|receipt:order
+Kitchen Display Card|厨房で調理対象を確認する。|card:kitchen
+Order Status Board|注文の進行段階を一覧表示。|kanban
+Order History|過去の注文を参照する。|list:orders
+Course Tracker|提供する順番やコースを表示。|steps:1,2,3
+Kitchen Priority Queue|提供優先度の高い注文を示す。|rank
+Inventory Stock Grid|商品別の在庫状況を確認する。|table:stock
+Reservation Calendar|予約状況を日程で管理する。|schedule
+Reservation List|予約客との予定を一覧表示する。|list:booking
+Checkout Terminal|会計金額と支払手段を表示する。|cart
+Cash Keypad|現金金額などを入力する。|keypad
+Customer Display|会計内容を客側から確認する。|receipt
+Queue Number Display|受付や呼び出し番号を表示する。|stat:A 12
+Time Clock|勤務の開始・終了を記録する入口。|timer:09:00
+Shift Roster|勤務予定を時間軸で表示する。|schedule
+# 音楽制作・放送|Music and Production|P
+Channel Strip|個々の音声チャンネルを操作する。|equalizer:channel
+Mixer|複数チャンネルの音量等を操作。|equalizer:mixer
+Fader|縦方向で音量などを調整する。|vslider
+Pan Knob|左右の音像バランスを調整する。|dial:pan
+Level Meter|信号の強度を表示する。|level
+Peak Meter|信号ピークを監視する。|level:peak
+Piano Roll|音程と演奏時間を編集する。|pianoroll
+Step Sequencer|時間ごとの発音位置を指定する。|sequencer
+Drum Pad|音源を直接トリガーするパッド。|inventory:pad
+Transport Control|録音・再生・停止を操作する。|media
+Tempo Control|音楽の速度を設定する。|input:120 BPM
+Metronome|一定の拍を示してリズムを支援。|timer:120
+Loop Region|繰り返す再生区間を指定する。|tracks:loop
+Automation Lane|時間に応じた値の変化を編集。|curve:automation
+Audio Routing Matrix|信号経路を対応関係で指定する。|table:routing
+Mute / Solo Controls|音声の無効化や単独再生を切替。|group:M,S
+Patch Bay|信号端子間の接続を管理する。|chart:network
+Sound Browser|音源やプリセットを検索選択。|list:sound
+# 専門分野・計測|Specialized Interfaces|P
+Speedometer|移動速度を計器で示す。|chart:gauge
+Tachometer|回転数を計器で示す。|chart:gauge
+Fuel Gauge|燃料などの残量を表示する。|progress:fuel
+Battery Meter|電池残量などを表示する。|battery
+Climate Control|空調設定を操作する。|dial:temp
+Instrument Cluster|複数の車載計器をまとめる。|dashboard
+Vehicle Camera View|周囲カメラ映像を表示する。|video:camera
+Parking Sensor Display|周囲の障害物との位置関係。|radial:parking
+Thermostat|目標温度を調整する。|dial:22
+Smart Home Device Card|機器の状態と操作をまとめる。|widget:device
+Lighting Control|照明の明るさなどを調整する。|slider:light
+Vital Signs Monitor|測定値を継続的に表示する。|dashboard:vital
+ECG Display|心電信号を波形として表示する。|wave:ecg
+Patient Timeline|患者に関連する記録を時系列表示。|timeline
+Trading Order Book|売買価格と数量を一覧化する。|table:book
+Trading Order Panel|売買条件を指定する。|form:trade
+Portfolio View|保有資産の構成を確認する。|chart:donut
+Market Ticker|市場値などの連続情報を表示。|stat:100.0
+3D Viewport|三次元空間の作品を閲覧・操作。|viewport
+Axis Gizmo|三次元軸の方向・変形を操作。|gizmo
+Material Editor|表面素材の設定を編集する。|sphere:material
+Spatial Panel|三次元空間に情報面を表示する。|spatial
+Spatial Cursor|空間上の指示位置を示す。|cursor:space
+Gaze Selection Indicator|視線による対象選択を示す。|focus:gaze
+Virtual Reality Menu|仮想空間内の操作候補を示す。|radial:vr
+Activity Rings|活動の達成度を複数の環で示す。|rings
+Watch Complication|時計表示に付随する小型情報。|widget:watch
+Self-service Kiosk|自分で手続きを行う端末画面。|fullscreen:kiosk
+Ticket Vending UI|券購入の種類や支払を操作する。|inventory:ticket
+Digital Signage|案内情報を大型画面に表示する。|fullscreen:signage
+Industrial Control Panel|機器の状態と制御操作をまとめる。|dashboard:industrial
+Sensor Status Grid|複数のセンサー状態を確認する。|cards:status
+# 設定・管理|Settings and Administration|P
+Settings Home|設定カテゴリへの入口をまとめる画面。|settings
+Settings Row|項目名から設定の詳細へ遷移する行。|row:Appearance
+Settings Category|関連する設定項目を独立画面に並べる。|list:settings
+Theme Picker|外観の選択肢からテーマを選ぶ。|radiolist:theme
+Preferences Pane|特定機能の動作を調整する画面。|form:preferences
+Account Management|アカウント情報や状態を管理する。|profile
+User Management Table|ユーザーの権限や状態を管理する。|table:users
+Role Editor|役割に対する権限を設定する。|checklist:roles
+Integration Card|接続する外部機能の状態を示す。|widget:integration
+API Key Manager|アクセスキーの作成や状態を管理。|table:keys
+Audit Log|操作・変更の履歴を参照する。|timeline:audit
+Import Wizard|外部データを段階的に取り込む。|wizard:import
+Export Options|出力する形式や範囲を指定する。|radiolist:export
+Backup Status|バックアップ状況を表示する。|status:Backup
+Data Retention Setting|保存期間を指定する。|select:30 days
+Notification Preferences|受け取る通知の条件を調整する。|switch:notify
+Device List|接続・登録済みの機器を参照する。|list:devices
+System Health Dashboard|システムの稼働状況をまとめる。|dashboard
+# 閲覧・学習・公開|Reading and Learning|P
+Article View|記事本文を読み進める画面。|doc:article
+Reading Progress|文章を読んだ位置・達成度を示す。|progress:reading
+Chapter Navigation|章や節を選んで本文へ移動する。|sidenav:chapter
+Bookmark Control|後で参照する箇所を保存する。|icon:bookmark
+Annotation Panel|注釈を本文と関連付けて表示する。|master:notes
+Text Highlight|本文中の指定範囲を強調する。|highlight
+Footnote Popover|注の内容を参照位置で確認する。|popover:note
+Reading Mode|読書に必要な内容だけを表示する。|doc:reading
+Font Size Picker|読書時の文字サイズを選択する。|group:A-,A+
+Flashcard|問題と答えを切り替える学習カード。|card:flash
+Flashcard Deck|複数の学習カードを順に学習する。|carousel:cards
+Learning Path|学習内容の順序と関係を示す。|steps:1,2,3,4
+Lesson List|レッスンを順序付きで一覧表示。|list:lesson
+Answer Review|回答と正誤・解説を確認する。|checklist:answer
+Score Report|得点や評価の内訳を表示する。|stat:85%
+Rubric|評価基準と達成段階を表で示す。|table:rubric
+Publish Dialog|公開する範囲や内容を確認する。|dialog:publish
+Visibility Selector|閲覧できる対象を指定する。|select:Public
+# 空間・遠隔・複合 UI|Spatial and Remote Interfaces|P
+Spatial Window|空間内に配置される独立した画面。|spatial:window
+Immersive Toolbar|没入環境で必要な操作を表示する。|floatbar:tools
+Ornament|空間ウィンドウに付随する操作面。|spatial:ornament
+Depth Indicator|空間内の奥行きや距離を示す。|viewport:depth
+Hand Menu|手の近くに配置する操作候補。|radial:hand
+Reticle|視線や方向の中心を示す図記号。|crosshair
+Remote Control Focus|リモコン選択中の対象を明示する。|focus:remote
+TV Content Grid|離れた位置で閲覧する内容一覧。|cards:tv
+TV Channel Guide|番組をチャンネル・時間で整理。|schedule:tv
+Now Playing Panel|再生中の内容と操作を表示する。|audio:now
+Watch Crown Picker|回転操作を利用した値選択表示。|wheel:crown
+Haptic Confirmation|触覚で完了や選択を伝える。|haptic:success
+Proximity Prompt|対象との距離に応じた操作案内。|coach:near
+AR Placement Guide|現実空間への配置位置を案内。|gizmo:place
+Remote Session Toolbar|遠隔画面共有・操作の機能列。|toolbar:remote
+Multi-display Picker|複数画面から対象を選ぶ。|snap:display

@@ -1,2 +1,22 @@
-# ui-library
-UIコンポーネントの図鑑。用途やデザインシステムから検索・比較できます。
+# UI Library
+
+日本語でUIの名称、形、使い方を調べる静的な図鑑。905項目と10コレクションの対応例、12種類のモーションを収録しています。ソースは外部APIやデータベースに依存しません。
+
+## ローカルで開く
+
+リポジトリのルートで `python3 -m http.server 8091 --directory public` を実行し、http://127.0.0.1:8091/ を開きます。ブラウザの履歴、URLのクエリ、表示設定用のlocalStorageを使います。検索画面は / キーでも開けます。
+
+## 更新と検査
+
+- source/catalog.txt は項目名、説明、図の指定、source/collections.txt は各コレクションの参照先と項目名です。対応する共通名は public/model.js にあります。
+- Python 3.10 以降で `python3 source/build.py` を実行し、生成した public/data.js も一緒にコミットします。件数を変更するときは、生成処理とテストの件数も見直してください。
+- Node.js 22.12 以降で `node tests/catalog.mjs` を実行すると、分類、各項目の出力、検索、設定をブラウザなしで検査できます。
+- ブラウザ検査は Playwright の chromium が必要です。`npm install --no-save playwright` と `npx playwright install chromium` の後、サーバーを起動した状態で `node tests/browser.cjs` を実行します。公開後は末尾が / の本番URLを環境変数 BASE_URL に指定できます。
+
+## Cloudflare Pages
+
+GitHubの main を本番ブランチに設定します。フレームワークは指定せず、ビルドコマンドは空欄、出力先は public にします。CLIから直接公開する場合は作成済みのプロジェクトに対して `npx wrangler pages deploy public --project-name ui-library --branch main` を実行します。アカウント内で名前が重複する場合はプロジェクト名を変更してください。
+
+## 見本
+
+図と比較用のスタイルは構造を説明するための独自の表現です。同じ構造の項目は一部の図を共有します。主要な部品は詳細で操作できます。設計の説明にはカテゴリ共通の指針を含みます。各製品の正確な仕様と利用条件は各コレクションの出典を参照してください。
