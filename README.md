@@ -1,6 +1,9 @@
 # UI Library
 
-[UI Library](https://ui-library.ogtmchiluda.workers.dev/) はUIの名称と操作を調べる日本語の図鑑です。項目を開くと操作例が表示されます。検索語、カテゴリ、比較対象、開いているタブはURLに含まれます。外観などの設定はブラウザに保存します。
+Link: https://ui-library.ogtmchiluda.workers.dev/ 
+
+UIの名称と操作を調べる日本語の図鑑です。
+項目を開くと操作例が表示されます。検索語、カテゴリ、比較対象、開いているタブはURLに含まれます。外観などの設定はブラウザに保存します。
 
 ## 構成
 
