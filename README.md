@@ -1,5 +1,7 @@
 # UI Library
 
+[サイトを開く](https://ui-library.ogtmchiluda.workers.dev/)
+
 日本語でUIの名称、形、使い方を調べる静的な図鑑。905項目と10コレクションの対応例、12種類のモーションを収録しています。ソースは外部APIやデータベースに依存しません。
 
 ## ローカルで開く
@@ -13,9 +15,13 @@
 - Node.js 22.12 以降で `node tests/catalog.mjs` を実行すると、分類、各項目の出力、検索、設定をブラウザなしで検査できます。
 - ブラウザ検査は Playwright の chromium が必要です。`npm install --no-save playwright` と `npx playwright install chromium` の後、サーバーを起動した状態で `node tests/browser.cjs` を実行します。公開後は末尾が / の本番URLを環境変数 BASE_URL に指定できます。
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-GitHubの main を本番ブランチに設定します。フレームワークは指定せず、ビルドコマンドは空欄、出力先は public にします。CLIから直接公開する場合は作成済みのプロジェクトに対して `npx wrangler pages deploy public --project-name ui-library --branch main` を実行します。アカウント内で名前が重複する場合はプロジェクト名を変更してください。
+配信先は [ui-library.ogtmchiluda.workers.dev](https://ui-library.ogtmchiluda.workers.dev/) です。Workers の静的アセットとして public の内容だけを直接公開しています。GitHub からの自動デプロイは未設定です。
+
+1. main の最新内容を取得し、上記の検査を行います。
+2. Cloudflare の既存の ui-library Worker で静的アセットの新しいバージョンをアップロードします。ZIP の直下に index.html と _headers を含む public 内の全ファイルを置いてください。CLI を使う場合は、対象アカウントを確認してリポジトリのルートから `npx wrangler deploy` を実行できます。
+3. 公開後に `BASE_URL=https://ui-library.ogtmchiluda.workers.dev/ node tests/browser.cjs` で主要な画面と導線を検査します。
 
 ## 見本
 
