@@ -115,14 +115,14 @@ const detail = (x) =>
           id: x.id,
           part: x.label,
         });
-function go(to, replace = false) {
+function go(to, replace = false, state = {}) {
   if (!replace)
     history.replaceState(
-      { top: scrollY, side: document.querySelector("aside")?.scrollTop },
+      { ...history.state, top: scrollY, side: document.querySelector("aside")?.scrollTop },
       "",
       location.href,
     );
-  history[replace ? "replaceState" : "pushState"]({}, "", to);
+  history[replace ? "replaceState" : "pushState"](state, "", to);
   window.dispatchEvent(new Event("route"));
 }
 document.addEventListener("click", (e) => {
@@ -153,7 +153,7 @@ function A({ to, active, children, ...props }) {
     </a>
   );
 }
-function Tool({ to, title, icon: Icon, onClick }) {
+function Tool({ to, title, icon: Icon, onClick, expanded }) {
   const style =
     "size-11 p-0 rounded-lg text-foreground [&_svg]:size-[19px]";
   return (
@@ -169,8 +169,10 @@ function Tool({ to, title, icon: Icon, onClick }) {
           <Button
             variant="ghost"
             className={style}
+            type="button"
             onClick={onClick}
             aria-label={title}
+            aria-expanded={expanded}
           >
             <Icon />
           </Button>
@@ -198,6 +200,12 @@ function Back({ to, children }) {
   );
 }
 function Header({ s, x }) {
+  const menuOpen = s === "menu";
+  const toggleMenu = () => {
+    if (!menuOpen) go("?s=menu", false, { menuOrigin: true });
+    else if (history.state?.menuOrigin) history.back();
+    else go("./", true);
+  };
   const choices = x && comparable.some((t) => t.id === x.id) ? versions(x) : [];
   const compare = choices.length
     ? href("compare", {
@@ -210,7 +218,7 @@ function Header({ s, x }) {
   return (
     <header className="sticky top-0 z-30 flex items-center border-b bg-background px-2 lg:px-6">
       <div className="lg:hidden">
-        <Tool to="?s=menu" title="メニュー" icon={Menu} />
+        <Tool onClick={toggleMenu} title={menuOpen ? "メニューを閉じる" : "メニュー"} icon={menuOpen ? X : Menu} expanded={menuOpen} />
       </div>
       <A to="./" className="brand">
         UI Library
