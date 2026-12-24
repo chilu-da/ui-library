@@ -215,7 +215,7 @@ function Header({ s, x }) {
       <A to="./" className="brand">
         <img className="mark-light" src="mark-light.svg" width="32" height="32" alt="" />
         <img className="mark-dark" src="mark-dark.svg" width="32" height="32" alt="" />
-        UI図鑑
+        UI Library
       </A>
       <nav className="navigation hidden lg:flex" aria-label="メイン">
         {Object.entries(nav).map(([k, t]) => (
@@ -679,7 +679,7 @@ function Preferences({ p, refresh }) {
   return (
     <section>
       <Back to={k ? setting(parent) : "./"}>
-        {settings[parent]?.[0] || (k ? "設定" : "UI図鑑")}
+        {settings[parent]?.[0] || (k ? "設定" : "UI Library")}
       </Back>
       <h1>{title}</h1>
       {k === "about" ? (
@@ -810,8 +810,8 @@ function App() {
     window.scrollTo(0, route.restore ? history.state?.top || 0 : 0);
     if (s !== "search")
       document.querySelector("main").focus({ preventScroll: true });
-    document.title =
-      (document.querySelector("h1")?.textContent || "図鑑") + " — UI図鑑";
+    const pageTitle = document.querySelector("h1")?.textContent;
+    document.title = !location.search || !pageTitle ? "UI Library" : `${pageTitle} — UI Library`;
   }, [route]);
   const props = { s, p, x, book, limit, update, refresh };
   const isLibrary = s === "D" || s === "L";
