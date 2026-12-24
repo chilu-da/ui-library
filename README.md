@@ -1,4 +1,4 @@
-# UI Library
+# UI図鑑
 
 Link: https://ui-library.ogtmchiluda.workers.dev/ 
 

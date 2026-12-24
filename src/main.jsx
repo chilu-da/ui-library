@@ -55,6 +55,7 @@ import {
   search,
   slug,
 } from "./model";
+import { visibleName, japaneseName } from "./japanese-names.js";
 import { guide, lessons } from "./guide";
 import Sample from "./sample";
 import MotionLibrary from "./motion-library";
@@ -71,7 +72,7 @@ import {
 } from "./official";
 import { hasNative } from "./availability";
 const root = document.documentElement;
-const label = (x) => x.label || x.name;
+const label = (x) => x.key ? x.title : visibleName(x.label || x.name, japaneseName(x.name));
 const group = (x) => x.topic || x.group || categories[x.cat][0];
 const versions = (x) =>
   collections
@@ -214,7 +215,7 @@ function Header({ s, x }) {
       <A to="./" className="brand">
         <img className="mark-light" src="mark-light.svg" width="32" height="32" alt="" />
         <img className="mark-dark" src="mark-dark.svg" width="32" height="32" alt="" />
-        UI Library
+        UI図鑑
       </A>
       <nav className="navigation hidden lg:flex" aria-label="メイン">
         {Object.entries(nav).map(([k, t]) => (
@@ -238,9 +239,6 @@ function Grid({ list }) {
         <A key={detail(x)} className="entry group" to={detail(x)}>
           <Sample x={x} mini />
           <span>{label(x)}</span>
-          {root.dataset.names === "both" && lessons[x.name] && (
-            <small>{lessons[x.name][0]}</small>
-          )}
         </A>
       ))}
     </div>
@@ -400,7 +398,7 @@ function SearchPage({ p, limit, update }) {
           .map((x) => (
             <Row
               key={detail(x)}
-              title={x.display || x.name}
+              title={label(x)}
               value={x.key ? nav[x.section] : group(x)}
               to={detail(x)}
             />
@@ -428,7 +426,7 @@ function Compare({ p, update }) {
           <SelectContent position="popper" className="max-h-[65vh]">
             {comparable.map((r) => (
               <SelectItem key={r.id} value={r.id}>
-                {r.name}
+                {label(r)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -475,7 +473,7 @@ function Compare({ p, update }) {
             )}
             <Row
               to={detail(y)}
-              title={y.label}
+              title={label(y)}
               value={officialMatch(y) ? "公式実例" : "公式パッケージを使用"}
             />
           </div>
@@ -596,7 +594,7 @@ function Detail({ s, book, p, x }) {
               </div>
             )}
             {!tab && book && (
-              <Row to={detail(byName(n))} title={n} value="図鑑" />
+              <Row to={detail(byName(n))} title={label(byName(n))} value="図鑑" />
             )}
             {!tab && refs.length > 0 && (
               <>
@@ -657,7 +655,7 @@ const settings = {
     { auto: "標準", plain: "ページと同じ", grid: "方眼" },
   ],
   density: ["一覧の間隔", { auto: "標準", compact: "狭い" }],
-  names: ["項目名", { auto: "英語", both: "日本語名がある場合は併記" }],
+  names: ["項目名", { auto: "日本語", both: "日本語・英語", english: "英語" }],
   motion: ["動きを減らす", { auto: "システム", reduce: "常に減らす" }],
   contrast: ["コントラスト", { auto: "標準", high: "高くする" }],
 };
@@ -681,7 +679,7 @@ function Preferences({ p, refresh }) {
   return (
     <section>
       <Back to={k ? setting(parent) : "./"}>
-        {settings[parent]?.[0] || (k ? "設定" : "UI Library")}
+        {settings[parent]?.[0] || (k ? "設定" : "UI図鑑")}
       </Back>
       <h1>{title}</h1>
       {k === "about" ? (
@@ -813,7 +811,7 @@ function App() {
     if (s !== "search")
       document.querySelector("main").focus({ preventScroll: true });
     document.title =
-      (document.querySelector("h1")?.textContent || "図鑑") + " — UI Library";
+      (document.querySelector("h1")?.textContent || "図鑑") + " — UI図鑑";
   }, [route]);
   const props = { s, p, x, book, limit, update, refresh };
   const isLibrary = s === "D" || s === "L";
