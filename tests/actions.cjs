@@ -41,13 +41,14 @@ const assert = require("node:assert/strict");
       assert.equal(await sw.evaluate((el) => el.selected), false);
       await page.getByRole("button", { name: "shadcn/ui" }).click();
       await page.reload();
-      await page.locator(".live.shadcn [role=switch]").click();
-      assert.equal(
-        await page
-          .locator(".live.shadcn [role=switch]")
-          .getAttribute("aria-checked"),
-        "false",
-      );
+      // shadcn now links to its official example; do not depend on an
+      // external provider's DOM to test our comparison or navigation.
+      const selected = page.locator(".compare > div").filter({
+        has: page.getByRole("heading", { name: "shadcn/ui", exact: true }),
+      });
+      const frame = selected.locator("iframe.official-frame");
+      await frame.waitFor();
+      assert.match(await frame.getAttribute("src"), /^https:\/\/ui\.shadcn\.com\/view\//);
     });
     for (const b of collections.slice(0, 3))
       for (const label of [
@@ -105,7 +106,9 @@ const assert = require("node:assert/strict");
       await visit("");
       await page.locator("header [aria-label=検索]").click();
       await page.getByRole("searchbox").fill("スイッチ");
-      await page.locator("a.row").first().click();
+      // Official examples precede local entries. Choose the local switch
+      // explicitly: it is the one the subsequent interaction exercises.
+      await page.locator('a.row[href="?s=C&id=switch"]').first().click();
       await page.locator(".live [role=switch]").click();
       await page.locator("header [aria-label=設定]").click();
       await page.locator("a.row").filter({ hasText: "外観" }).click();

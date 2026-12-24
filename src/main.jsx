@@ -8,24 +8,23 @@ import React, {
 } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  LibraryBig,
-  Menu,
-  Search,
-  Settings2,
-  Columns2,
-  ChevronRight,
-  ChevronLeft,
-  ChevronDown,
+  List as Menu,
+  MagnifyingGlass as Search,
+  Sliders as Settings2,
+  Columns as Columns2,
+  CaretRight as ChevronRight,
+  CaretLeft as ChevronLeft,
+  CaretDown as ChevronDown,
   Check,
   Copy,
-  Link2,
+  LinkSimple as Link2,
   ArrowUpRight,
   Play,
-  RotateCcw,
-  Settings,
+  ArrowCounterClockwise as RotateCcw,
+  GearSix as Settings,
   X,
   SlidersHorizontal,
-} from "lucide-react";
+} from "@phosphor-icons/react";
 import {
   Select,
   SelectTrigger,
@@ -155,7 +154,7 @@ function A({ to, active, children, ...props }) {
 }
 function Tool({ to, title, icon: Icon, onClick }) {
   const style =
-    "size-10 p-0 rounded-lg text-foreground [&_svg]:size-[19px] max-sm:size-10";
+    "size-11 p-0 rounded-lg text-foreground [&_svg]:size-[19px]";
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -213,7 +212,8 @@ function Header({ s, x }) {
         <Tool to="?s=menu" title="メニュー" icon={Menu} />
       </div>
       <A to="./" className="brand">
-        <LibraryBig strokeWidth={2.1} />
+        <img className="mark-light" src="mark-light.svg" width="32" height="32" alt="" />
+        <img className="mark-dark" src="mark-dark.svg" width="32" height="32" alt="" />
         UI Library
       </A>
       <nav className="navigation hidden lg:flex" aria-label="メイン">

@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
 import {
   ArrowUpRight,
-  ChevronRight,
-  ChevronLeft,
-  ExternalLink,
-  Search,
-  Maximize2,
-} from "lucide-react";
+  CaretRight as ChevronRight,
+  CaretLeft as ChevronLeft,
+  ArrowSquareOut as ExternalLink,
+  MagnifyingGlass as Search,
+  CornersOut as Maximize2,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import officialData from "./official-data.json";
@@ -82,7 +82,7 @@ export function LibraryTabs({ books, selected }) {
 
   return (
     <nav ref={nav} className="library-tabs" aria-label="デザインシステム">
-      <a data-route="" className={!selected ? "active" : ""} href="?s=D">
+      <a data-route="" aria-current={!selected ? "page" : undefined} className={!selected ? "active" : ""} href="?s=D">
         すべて
       </a>
       {books.map((b) => (
