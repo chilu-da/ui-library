@@ -213,8 +213,6 @@ function Header({ s, x }) {
         <Tool to="?s=menu" title="メニュー" icon={Menu} />
       </div>
       <A to="./" className="brand">
-        <img className="mark-light" src="mark-light.svg" width="32" height="32" alt="" />
-        <img className="mark-dark" src="mark-dark.svg" width="32" height="32" alt="" />
         UI Library
       </A>
       <nav className="navigation hidden lg:flex" aria-label="メイン">
