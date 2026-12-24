@@ -1,3 +1,4 @@
+import { japaneseName } from "./japanese-names.js";
 import { materials, extra } from "./systems.js";
 import { books, entries, categories } from "./data.js";
 export { categories };
@@ -309,6 +310,7 @@ const searchable = docs.map((x) => {
     kana,
     fold(
       [
+        japaneseName(x.display || x.name, japaneseName(x.name)),
         x.desc,
         x.topic,
         ...(categories[x.cat] || []).slice(0, 2),

@@ -1,3 +1,4 @@
+import { japaneseNames, japaneseName } from "../src/japanese-names.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
@@ -11,6 +12,10 @@ import {
 } from "../src/model.js";
 import { hasNative } from "../src/availability.js";
 assert.equal(index.size, items.length);
+assert.ok(items.every(x => Object.hasOwn(japaneseNames,x.name)));
+assert.equal(japaneseName("Button"), "ボタン");
+assert.equal(japaneseName("Date Picker"), "日付ピッカー");
+assert.ok(search("日付ピッカー").some(x=>x.id==="date-picker"));
 assert.ok(index.size >= 905);
 assert.ok(first.every(Boolean));
 for (const x of items) {

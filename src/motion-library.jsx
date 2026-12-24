@@ -1,3 +1,4 @@
+import { visibleName, japaneseName } from "./japanese-names.js";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Play,
@@ -426,7 +427,7 @@ export default function MotionLibrary({ p, update }) {
             モーション
           </a>
           <div className="heading">
-            <h1>{active.label}</h1>
+            <h1>{visibleName(active.label)}</h1>
             {active.css && (
               <a
                 className="external"
@@ -462,7 +463,7 @@ export default function MotionLibrary({ p, update }) {
               .map((g) => ({
                 ...g,
                 items: g.items.filter((i) =>
-                  textKey(g.name + i.label).includes(textKey(q)),
+                  textKey(g.name + i.label + japaneseName(i.label)).includes(textKey(q)),
                 ),
               }))
               .filter((g) => g.items.length)
@@ -472,7 +473,7 @@ export default function MotionLibrary({ p, update }) {
                   <div className="official-index">
                     {g.items.map((i) => (
                       <a data-route="" key={i.id} href={motionHref(i.id)}>
-                        <span>{i.label}</span>
+                        <span>{visibleName(i.label)}</span>
                         <ChevronRight />
                       </a>
                     ))}
@@ -486,7 +487,7 @@ export default function MotionLibrary({ p, update }) {
               .map((g) => ({
                 ...g,
                 items: g.items.filter((i) =>
-                  textKey(g.name + i.label).includes(textKey(q)),
+                  textKey(g.name + i.label + japaneseName(i.label)).includes(textKey(q)),
                 ),
               }))
               .filter((g) => g.items.length)
@@ -496,7 +497,7 @@ export default function MotionLibrary({ p, update }) {
                   <div className="official-index">
                     {g.items.map((i) => (
                       <a data-route="" href={motionHref(i.id)} key={i.id}>
-                        <span>{i.label}</span>
+                        <span>{visibleName(i.label)}</span>
                         <ChevronRight />
                       </a>
                     ))}
@@ -507,14 +508,14 @@ export default function MotionLibrary({ p, update }) {
           <h2>Fluent 公式モーション</h2>
           <div className="official-index">
             {direct
-              .filter((g) => textKey(g.title).includes(textKey(q)))
+              .filter((g) => textKey(g.title + japaneseName(g.title)).includes(textKey(q)))
               .map((g) => (
                 <a
                   data-route=""
                   key={g.key}
                   href={officialGroupHref(fluent, g)}
                 >
-                  <span>{g.title}</span>
+                  <span>{visibleName(g.title)}</span>
                   <small>{g.examples.length}</small>
                   <ChevronRight />
                 </a>

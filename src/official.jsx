@@ -1,12 +1,13 @@
+import { visibleName, japaneseName } from "./japanese-names.js";
 import React, { useMemo, useState } from "react";
 import {
   ArrowUpRight,
-  ChevronRight,
-  ChevronLeft,
-  ExternalLink,
-  Search,
-  Maximize2,
-} from "lucide-react";
+  CaretRight as ChevronRight,
+  CaretLeft as ChevronLeft,
+  ArrowSquareOut as ExternalLink,
+  MagnifyingGlass as Search,
+  CornersOut as Maximize2,
+} from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import officialData from "./official-data.json";
@@ -82,7 +83,7 @@ export function LibraryTabs({ books, selected }) {
 
   return (
     <nav ref={nav} className="library-tabs" aria-label="デザインシステム">
-      <a data-route="" className={!selected ? "active" : ""} href="?s=D">
+      <a data-route="" aria-current={!selected ? "page" : undefined} className={!selected ? "active" : ""} href="?s=D">
         すべて
       </a>
       {books.map((b) => (
@@ -129,10 +130,10 @@ export function OfficialOverview({ books }) {
               {b.groups
                 ? b.groups
                     .slice(0, 5)
-                    .map((g) => <span key={g.key}>{g.title}</span>)
+                    .map((g) => <span key={g.key}>{visibleName(g.title)}</span>)
                 : b.rows
                     .slice(0, 5)
-                    .map((g) => <span key={g.label}>{g.label}</span>)}
+                    .map((g) => <span key={g.label}>{visibleName(g.label, japaneseName(g.name))}</span>)}
             </div>
           </a>
         ))}
@@ -144,7 +145,7 @@ export function OfficialEmbed({ book: b, example: e }) {
   return (
     <div className="official-embed">
       <div className="official-embed-bar">
-        <span>{e[0]}</span>
+        <span>{visibleName(e[0])}</span>
         <a className="external" href={sourceURL(b, e)} {...linkProps}>
           公式実例を開く <ArrowUpRight />
         </a>
@@ -170,11 +171,11 @@ export function OfficialCatalog({ book: b, p, update }) {
       (!category || category === g.category) &&
       terms.every((t) =>
         norm(
-          g.title +
+          g.title + " " + japaneseName(g.title) +
             " " +
             g.category +
             " " +
-            g.examples.map((e) => e[0]).join(" "),
+            g.examples.map((e) => e[0]+" "+japaneseName(e[0])).join(" "),
         ).includes(t),
       ),
   );
@@ -204,7 +205,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                 aria-current={e[1] === ex[1] ? "page" : undefined}
                 href={officialGroupHref(b, group, e[1])}
               >
-                {e[0]}
+                {visibleName(e[0])}
               </a>
             ))}
           </>
@@ -226,7 +227,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                 aria-current={category === c ? "page" : undefined}
                 href={officialHref(b) + "&category=" + encodeURIComponent(c)}
               >
-                {c}
+                {visibleName(c)}
               </a>
             ))}
           </>
@@ -245,7 +246,7 @@ export function OfficialCatalog({ book: b, p, update }) {
               </a>
             </div>
             <div className="heading">
-              <h1>{group.title}</h1>
+              <h1>{visibleName(group.title)}</h1>
               <small>{group.examples.length} 実例</small>
             </div>
             <OfficialEmbed book={b} example={ex} />
@@ -258,7 +259,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                   aria-current={e[1] === ex[1] ? "page" : undefined}
                   href={officialGroupHref(b, group, e[1])}
                 >
-                  <span>{e[0]}</span>
+                  <span>{visibleName(e[0])}</span>
                   <ChevronRight />
                 </a>
               ))}
@@ -303,7 +304,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                   className={category === c ? "active" : ""}
                   href={officialHref(b) + "&category=" + encodeURIComponent(c)}
                 >
-                  {c}
+                  {visibleName(c)}
                 </a>
               ))}
             </div>
@@ -314,7 +315,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                 return (
                   rows.length > 0 && (
                     <div className="official-group" key={c}>
-                      <h2>{c}</h2>
+                      <h2>{visibleName(c)}</h2>
                       <div className="official-index">
                         {rows.map((g) => (
                           <a
@@ -322,7 +323,7 @@ export function OfficialCatalog({ book: b, p, update }) {
                             key={g.key}
                             href={officialGroupHref(b, g)}
                           >
-                            <span>{g.title}</span>
+                            <span>{visibleName(g.title)}</span>
                             <small>{g.examples.length}</small>
                             <ChevronRight />
                           </a>
@@ -345,18 +346,18 @@ export function searchOfficial(q) {
   const found = [];
   for (const b of officialBooks)
     for (const g of b.groups) {
-      const base = norm(b.title + " " + g.title + " " + g.category);
+      const base = norm(b.title + " " + g.title + " " + japaneseName(g.title) + " " + g.category);
       if (terms.every((t) => base.includes(t)))
         found.push({
-          title: g.title,
+          title: visibleName(g.title),
           context: b.title,
           href: officialGroupHref(b, g),
         });
       else
         for (const e of g.examples)
-          if (terms.every((t) => norm(base + " " + e[0]).includes(t)))
+          if (terms.every((t) => norm(base + " " + e[0]+ " "+ japaneseName(e[0])).includes(t)))
             found.push({
-              title: g.title + " / " + e[0],
+              title: visibleName(g.title) + " / " + visibleName(e[0]),
               context: b.title,
               href: officialGroupHref(b, g, e[1]),
             });

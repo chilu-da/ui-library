@@ -3,7 +3,7 @@
 @tailwind utilities;
 :root {
   --background: 0 0% 100%;
-  --foreground: 240 8% 10%;
+  --foreground: 210 3% 12.55%;
   --primary: 240 7% 11%;
   --primary-foreground: 0 0% 100%;
   --secondary: 240 6% 93%;
@@ -12,7 +12,7 @@
   --muted-foreground: 240 4% 38%;
   --border: 240 6% 90%;
   --input: 240 5% 83%;
-  --ring: 219 72% 49%;
+  --ring: 210 45% 41%;
   --accent: 240 5% 95%;
   --accent-foreground: var(--foreground);
   --destructive: 0 72% 45%;
@@ -27,7 +27,7 @@
 }
 .dark {
   color-scheme: dark;
-  --background: 240 6% 9%;
+  --background: 210 3% 12.55%;
   --foreground: 240 5% 96%;
   --primary: 240 5% 97%;
   --primary-foreground: 240 6% 10%;
@@ -37,7 +37,7 @@
   --border: 240 5% 23%;
   --input: 240 4% 32%;
   --accent: 240 5% 19%;
-  --ring: 217 98% 72%;
+  --ring: 210 65% 63.5%;
 }
 @layer base {
   * {
@@ -46,7 +46,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font:
-      15px/1.6 -apple-system,
+      15px/1.6 "Noto Sans JP",
+      -apple-system,
       BlinkMacSystemFont,
       "Helvetica Neue",
       Arial,
@@ -970,3 +971,80 @@ body:has(.library-tabs) aside {
 .motion-target.contextual {width: 155px;height: 66px;background:hsl(var(--background));border:1px solid hsl(var(--border));color:hsl(var(--foreground));display:flex;flex-direction:column;justify-content:center;padding:12px;gap:8px;font-size:13px;box-shadow:0 4px 16px #0001;white-space:nowrap;overflow:hidden}
 .motion-target.contextual i { display:block; width:65%;height:4px;background:hsl(var(--muted-foreground));border-radius:2px;opacity:.5 }
 .motion-target.color-sample {background:#5174b3}
+
+/* Specimens keep their provider palette, independent from the catalogue. */
+.stage, .motion-target {
+  --background: 0 0% 100%;
+  --foreground: 240 8% 10%;
+  --primary: 240 7% 11%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 6% 93%;
+  --secondary-foreground: var(--foreground);
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 38%;
+  --border: 240 6% 90%;
+  --input: 240 5% 83%;
+  --ring: 219 72% 49%;
+  --accent: 240 5% 95%;
+  --accent-foreground: var(--foreground);
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+}
+.dark .stage, .dark .motion-target {
+  color-scheme: dark;
+  --background: 240 6% 9%;
+  --foreground: 240 5% 96%;
+  --primary: 240 5% 97%;
+  --primary-foreground: 240 6% 10%;
+  --secondary: 240 4% 20%;
+  --muted: 240 5% 14%;
+  --muted-foreground: 240 5% 73%;
+  --border: 240 5% 23%;
+  --input: 240 4% 32%;
+  --accent: 240 5% 19%;
+  --ring: 217 98% 72%;
+}
+
+[data-contrast="high"] :is(.stage,.motion-target) {--muted-foreground:var(--foreground);--border:var(--foreground)}
+/* The chrome uses one ink and one selected colour; colour is never the only cue. */
+.brand {gap:8px;letter-spacing:-.045em;color:hsl(var(--foreground));font-weight:650}
+.brand img {width:32px;height:32px;flex-shrink:0}
+.brand .mark-dark, .dark .brand .mark-light {display:none}
+.dark .brand .mark-dark {display:block}
+:where(header, .library-tabs, .back, .external, .official-shelf-meta, .official-toolbar, .official-index, .official-variants) svg:not(.lucide) {width:20px;height:20px;flex-shrink:0}
+.navigation a {padding-inline:2px;font-weight:500}
+.navigation a[aria-current] {font-weight:680}
+.navigation a[aria-current]::after {height:3px;background:#66A2DE;border-radius:3px 3px 0 0}
+.library-tabs {gap:4px}
+.library-tabs a {border-radius:8px;padding-inline:14px;font-weight:500}
+.library-tabs a.active {background:hsl(var(--foreground));color:hsl(var(--background));font-weight:600}
+#app aside {padding:18px 12px;background:hsl(var(--muted) / .48)}
+.side {padding:9px 12px;border-radius:8px}
+.side[aria-current] {background:hsl(var(--foreground));color:hsl(var(--background));font-weight:600}
+.heading {min-height:44px;margin-bottom:22px}
+.official-shelves {gap:12px}
+.official-shelf {padding:18px;border:1px solid hsl(var(--border));border-radius:12px;align-content:start;row-gap:12px}
+.official-shelf strong {letter-spacing:-.02em;line-height:1.35}
+.official-shelf-examples {gap:4px 9px;line-height:1.5}
+.official-shelf:hover {border-color:hsl(var(--muted-foreground))}
+[data-density="compact"] .official-shelf {padding:12px}
+.official-index a, .official-variants a {min-height:44px}
+.official-embed {border-radius:12px}
+#app :focus-visible:not(.stage *, .motion-target *) {outline:2px solid hsl(var(--ring));outline-offset:2px}
+@media(max-width:767px){.brand img{width:26px;height:26px}.official-shelf{padding:14px}.official-shelves{gap:8px}.heading{margin-bottom:16px}}
+@media(forced-colors:active){.side[aria-current],.library-tabs .active,.navigation [aria-current]{outline:2px solid Highlight}}
+#app :is(header, aside, .heading, .official-toolbar) :is(button,a,input){box-shadow:none}
+.library-tabs a{min-height:44px}
+/* Keep toolbar controls usable when system text is enlarged. The catalogue
+   navigation can scroll independently; do not clip the page to hide overflow. */
+header {padding-inline:clamp(4px,1vw,20px)}
+header .brand {flex:none}
+header .navigation {min-width:0;overflow-x:auto;scrollbar-width:thin}
+header .navigation a,header > div {flex-shrink:0}
+header [aria-label]:is(a,button) {width:44px;height:44px;min-width:44px;padding:0}
+header [aria-label]:is(a,button) svg {width:20px;height:20px}
+@media(max-width:385px){header .brand {gap:4px;margin-left:0}.brand img{width:24px;height:24px}}
