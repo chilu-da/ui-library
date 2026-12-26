@@ -73,38 +73,11 @@ export const sourceURL = (b, e) =>
     ? b.base + "?" + new URLSearchParams({ path: "/story/" + e[1] })
     : demoURL(b, e);
 const linkProps = { target: "_blank", rel: "noreferrer" };
-export function LibraryTabs({ books, selected }) {
-  const nav = React.useRef(null);
-  React.useEffect(() => {
-    nav.current
-      ?.querySelector("[aria-current=page]")
-      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [selected]);
-
-  return (
-    <nav ref={nav} className="library-tabs" aria-label="デザインシステム">
-      <a data-route="" aria-current={!selected ? "page" : undefined} className={!selected ? "active" : ""} href="?s=D">
-        すべて
-      </a>
-      {books.map((b) => (
-        <a
-          key={b.key}
-          data-route=""
-          href={officialHref(b)}
-          aria-current={selected === b.key ? "page" : undefined}
-          className={selected === b.key ? "active" : ""}
-        >
-          {b.short || b.title}
-        </a>
-      ))}
-    </nav>
-  );
-}
-export function OfficialOverview({ books }) {
+export function OfficialOverview({ books, menuButton }) {
   return (
     <article className="official-overview">
       <div className="heading">
-        <h1>デザインシステム</h1>
+        {menuButton}<h1>デザインシステム</h1>
       </div>
       <div className="official-shelves">
         {books.map((b) => (
@@ -185,54 +158,8 @@ export function OfficialCatalog({ book: b, p, update }) {
     group &&
     (group.examples.find((e) => e[1] === p.example) || defaultExample(group));
   const cats = [...new Set(b.groups.map((g) => g.category))];
-  const [dense, setDense] = useState(true);
   return (
     <>
-      <aside className="official-side">
-        <a className="back" data-route="" href="?s=D">
-          <ChevronLeft /> デザインシステム
-        </a>
-        {group ? (
-          <>
-            <a className="side" data-route="" href={officialHref(b)}>
-              すべての部品
-            </a>
-            {group.examples.map((e) => (
-              <a
-                key={e[1]}
-                data-route=""
-                className="side"
-                aria-current={e[1] === ex[1] ? "page" : undefined}
-                href={officialGroupHref(b, group, e[1])}
-              >
-                {visibleName(e[0])}
-              </a>
-            ))}
-          </>
-        ) : (
-          <>
-            <a
-              className="side"
-              data-route=""
-              aria-current={!category ? "page" : undefined}
-              href={officialHref(b)}
-            >
-              すべて
-            </a>
-            {cats.map((c) => (
-              <a
-                className="side"
-                key={c}
-                data-route=""
-                aria-current={category === c ? "page" : undefined}
-                href={officialHref(b) + "&category=" + encodeURIComponent(c)}
-              >
-                {visibleName(c)}
-              </a>
-            ))}
-          </>
-        )}
-      </aside>
       <article className="official-article">
         {group ? (
           <>
@@ -267,6 +194,7 @@ export function OfficialCatalog({ book: b, p, update }) {
           </>
         ) : (
           <>
+            <a className="back" data-route="" href="?s=D"><ChevronLeft />デザインシステム</a>
             <div className="heading">
               <h1>{b.title}</h1>
               <a href={b.home} {...linkProps} className="external">
@@ -289,25 +217,12 @@ export function OfficialCatalog({ book: b, p, update }) {
                 実例
               </span>
             </div>
-            <div className="official-categories md:hidden">
-              <a
-                data-route=""
-                className={!category ? "active" : ""}
-                href={officialHref(b)}
-              >
-                すべて
-              </a>
-              {cats.map((c) => (
-                <a
-                  data-route=""
-                  key={c}
-                  className={category === c ? "active" : ""}
-                  href={officialHref(b) + "&category=" + encodeURIComponent(c)}
-                >
-                  {visibleName(c)}
-                </a>
-              ))}
-            </div>
+            <label className="catalog-filter">カテゴリ
+              <select value={category} onChange={e => update({ category: e.target.value || null })}>
+                <option value="">すべて</option>
+                {cats.map(c => <option key={c} value={c}>{visibleName(c)}</option>)}
+              </select>
+            </label>
             {cats
               .filter((c) => !category || c === category)
               .map((c) => {

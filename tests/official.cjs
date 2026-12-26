@@ -7,9 +7,10 @@ const books=JSON.parse(fs.readFileSync("src/official-data.json","utf8"));
  const p=await b.newPage({viewport:{width:1366,height:850}});
  let errors=[];p.on("pageerror",e=>errors.push(e.message));
  const base=process.env.BASE_URL||"http://127.0.0.1:8133/";
- await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".library-tabs").waitFor();
+ await p.goto(base,{waitUntil:"domcontentloaded"});await p.locator(".official-shelf").first().waitFor();
+ assert.equal(await p.locator("header, .library-tabs, aside").count(),0);
  assert.equal(await p.locator(".official-shelf").count(),14);
- assert.ok(!await p.locator(".library-tabs").innerText().then(t=>t.includes("Apple")));
+ assert.ok(!await p.locator(".official-overview").innerText().then(t=>t.includes("Apple")));
  await p.screenshot({path:"/tmp/new-home.png"});
  for(const book of books){
   await p.goto(base+"?s="+book.section+"&book="+book.key,{waitUntil:"domcontentloaded"});

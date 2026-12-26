@@ -21,8 +21,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --head: 68px;
-  --space: clamp(24px, 2.7vw, 56px);
+  --space: clamp(16px, 3vw, 32px);
   color-scheme: light;
 }
 .dark {
@@ -95,9 +94,6 @@
 .skip {
   @apply fixed -top-20 focus:top-1 left-2 p-2 bg-background z-50;
 }
-header {
-  height: var(--head);
-}
 .brand {
   @apply flex items-center gap-2 text-xl font-bold tracking-[-.04em] whitespace-nowrap lg:mr-[4vw];
 }
@@ -117,15 +113,7 @@ header {
 }
 main {
   @apply flex items-start;
-  min-height: calc(100dvh - var(--head));
-}
-aside {
-  @apply hidden md:block sticky shrink-0 p-4 border-r overflow-auto;
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--border)) transparent;
-  top: var(--head);
-  height: calc(100dvh - var(--head));
-  width: clamp(204px, 19vw, 308px);
+  min-height: 100dvh;
 }
 .side {
   @apply block rounded-md px-3.5 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted mb-0.5;
@@ -693,43 +681,6 @@ md-linear-progress {
   right: -12px;
 }
 /* Primary library tabs and authoritative publisher examples. */
-.library-tabs {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  overflow-x: auto;
-  padding: 0 var(--space);
-  height: 50px;
-  background: hsl(var(--background));
-  border-bottom: 1px solid hsl(var(--border));
-  position: sticky;
-  top: var(--head);
-  z-index: 20;
-  scrollbar-width: thin;
-  white-space: nowrap;
-}
-.library-tabs a {
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  height: 36px;
-  flex-shrink: 0;
-  color: hsl(var(--muted-foreground));
-  border-radius: 6px;
-}
-.library-tabs a.active,
-.library-tabs a:hover {
-  background: hsl(var(--secondary));
-  color: hsl(var(--foreground));
-}
-body:has(.library-tabs) main {
-  min-height: calc(100dvh - var(--head) - 50px);
-}
-body:has(.library-tabs) aside {
-  top: calc(var(--head) + 50px);
-  height: calc(100dvh - var(--head) - 50px);
-}
 .official-shelves {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1010,41 +961,49 @@ body:has(.library-tabs) aside {
 }
 
 [data-contrast="high"] :is(.stage,.motion-target) {--muted-foreground:var(--foreground);--border:var(--foreground)}
-/* The chrome uses one ink and one selected colour; colour is never the only cue. */
-.brand {gap:8px;letter-spacing:-.045em;color:hsl(var(--foreground));font-weight:650}
-.brand img {width:32px;height:32px;flex-shrink:0}
-.brand .mark-dark, .dark .brand .mark-light {display:none}
-.dark .brand .mark-dark {display:block}
-:where(header, .library-tabs, .back, .external, .official-shelf-meta, .official-toolbar, .official-index, .official-variants) svg:not(.lucide) {width:20px;height:20px;flex-shrink:0}
-.navigation a {padding-inline:2px;font-weight:500}
-.navigation a[aria-current] {font-weight:680}
-.navigation a[aria-current]::after {height:3px;background:#66A2DE;border-radius:3px 3px 0 0}
-.library-tabs {gap:4px}
-.library-tabs a {border-radius:8px;padding-inline:14px;font-weight:500}
-.library-tabs a.active {background:hsl(var(--foreground));color:hsl(var(--background));font-weight:600}
-#app aside {padding:18px 12px;background:hsl(var(--muted) / .48)}
-.side {padding:9px 12px;border-radius:8px}
-.side[aria-current] {background:hsl(var(--foreground));color:hsl(var(--background));font-weight:600}
-.heading {min-height:44px;margin-bottom:22px}
-.official-shelves {gap:12px}
-.official-shelf {padding:18px;border:1px solid hsl(var(--border));border-radius:12px;align-content:start;row-gap:12px}
-.official-shelf strong {letter-spacing:-.02em;line-height:1.35}
-.official-shelf-examples {gap:4px 9px;line-height:1.5}
-.official-shelf:hover {border-color:hsl(var(--muted-foreground))}
-[data-density="compact"] .official-shelf {padding:12px}
-.official-index a, .official-variants a {min-height:44px}
+
+/* Catalogue chrome; provider specimens have their own isolated palette. */
+:root {
+  --primary: 210 3% 12.55%; --secondary: 0 0% 95%; --muted: 0 0% 98%;
+  --muted-foreground: 210 1% 33%; --ring: 210 51% 37%; --input: 210 1% 45%;
+}
+.dark {
+  --primary: 0 0% 100%; --secondary: 210 2% 24%; --muted: 210 2% 18%;
+  --foreground: 0 0% 100%; --muted-foreground: 180 1% 73%;
+  --border: 210 2% 24%; --input: 180 1% 64%; --ring: 210 65% 63.53%;
+}
+[data-contrast="high"] {--muted-foreground:var(--foreground);--input:var(--foreground);--border:var(--foreground)}
+#app > main {display:block; min-height:100dvh}
+#app > main > article {width:100%}
+#app > main > article, #app > main > section {padding-top:max(var(--space),env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}
+.heading {min-height:44px;flex-wrap:wrap;column-gap:12px}
+.heading h1 {min-width:0}
+.menu-trigger, .drawer-title button {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:44px; height:44px; border-radius:12px; color:hsl(var(--foreground)); background:transparent;
+}
+.menu-trigger {margin-inline-start:-6px}
+.menu-trigger:hover, .drawer-title button:hover, .drawer-links a:hover {background:hsl(var(--secondary))}
+.menu-trigger svg,.drawer-title svg,.drawer-links svg,.back svg,.external svg,.official-shelf-meta svg,.official-index svg,.official-variants svg,.row svg {width:20px; height:20px; flex:none}
+.site-drawer {position:fixed;inset:0 auto 0 0;margin:0;width:min(320px,90vw);max-width:100%;height:100dvh;max-height:100dvh;
+  border:0;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  color:hsl(var(--foreground));background:hsl(var(--background));overflow:auto;box-shadow:0 2px 32px rgba(31,32,33,.055)}
+.site-drawer::backdrop {background:rgba(31,32,33,.36)}
+html:has(.site-drawer[open]) {overflow:hidden}
+.drawer-title,.drawer-links a,.drawer-tools a {display:flex;align-items:center;gap:12px}
+.drawer-title {justify-content:space-between;padding-inline:12px 0;margin-bottom:24px}
+.drawer-title strong {font-size:20px;font-weight:600}
+.drawer-links a {min-height:44px;padding:8px 12px;border-radius:10px}
+.drawer-links a[aria-current] {background:hsl(var(--secondary));font-weight:600}
+.drawer-links a[aria-current] svg {margin-inline-start:auto;color:hsl(var(--ring))}
+.drawer-tools {margin-top:24px}
+.official-shelves {gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+.official-shelf {border:0;border-radius:0;border-bottom:1px solid hsl(var(--border));padding:16px 4px;align-content:start}
+.official-shelf-meta {white-space:normal}
+.official-shelf-examples {gap:4px 12px}
 .official-embed {border-radius:12px}
+.catalog-filter {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-block:16px}
+.catalog-filter select {min-height:44px;border-radius:12px}
+.navigation.sub a[aria-current]::after {background:#66A2DE;height:3px}
 #app :focus-visible:not(.stage *, .motion-target *) {outline:2px solid hsl(var(--ring));outline-offset:2px}
-@media(max-width:767px){.brand img{width:26px;height:26px}.official-shelf{padding:14px}.official-shelves{gap:8px}.heading{margin-bottom:16px}}
-@media(forced-colors:active){.side[aria-current],.library-tabs .active,.navigation [aria-current]{outline:2px solid Highlight}}
-#app :is(header, aside, .heading, .official-toolbar) :is(button,a,input){box-shadow:none}
-.library-tabs a{min-height:44px}
-/* Keep toolbar controls usable when system text is enlarged. The catalogue
-   navigation can scroll independently; do not clip the page to hide overflow. */
-header {padding-inline:clamp(4px,1vw,20px)}
-header .brand {flex:none}
-header .navigation {min-width:0;overflow-x:auto;scrollbar-width:thin}
-header .navigation a,header > div {flex-shrink:0}
-header [aria-label]:is(a,button) {width:44px;height:44px;min-width:44px;padding:0}
-header [aria-label]:is(a,button) svg {width:20px;height:20px}
-@media(max-width:385px){header .brand {gap:4px;margin-left:0}.brand img{width:24px;height:24px}}
+@media (forced-colors:active) {.drawer-links a[aria-current],.navigation [aria-current]{outline:2px solid Highlight}}

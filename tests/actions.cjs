@@ -104,13 +104,16 @@ const assert = require("node:assert/strict");
       }
     await check("search and settings", async () => {
       await visit("");
-      await page.locator("header [aria-label=検索]").click();
+      await page.getByRole("button",{name:"メニューを開く"}).click();
+      await page.getByRole("dialog").getByRole("link",{name:"検索",exact:true}).click();
       await page.getByRole("searchbox").fill("スイッチ");
       // Official examples precede local entries. Choose the local switch
       // explicitly: it is the one the subsequent interaction exercises.
       await page.locator('a.row[href="?s=C&id=switch"]').first().click();
       await page.locator(".live [role=switch]").click();
-      await page.locator("header [aria-label=設定]").click();
+      await visit("");
+      await page.getByRole("button",{name:"メニューを開く"}).click();
+      await page.getByRole("dialog").getByRole("link",{name:"設定",exact:true}).click();
       await page.locator("a.row").filter({ hasText: "外観" }).click();
       await page.locator("a.row").filter({ hasText: "テーマ" }).click();
       await page.getByText("ダーク", { exact: true }).click();

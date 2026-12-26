@@ -62,7 +62,6 @@ import MotionLibrary from "./motion-library";
 import {
   officialBooks,
   officialBook,
-  LibraryTabs,
   OfficialOverview,
   OfficialCatalog,
   searchOfficial,
@@ -118,7 +117,7 @@ const detail = (x) =>
 function go(to, replace = false, state = {}) {
   if (!replace)
     history.replaceState(
-      { ...history.state, top: scrollY, side: document.querySelector("aside")?.scrollTop },
+      { ...history.state, top: scrollY },
       "",
       location.href,
     );
@@ -199,43 +198,35 @@ function Back({ to, children }) {
     </A>
   );
 }
-function Header({ s, x }) {
-  const menuOpen = s === "menu";
-  const toggleMenu = () => {
-    if (!menuOpen) go("?s=menu", false, { menuOrigin: true });
-    else if (history.state?.menuOrigin) history.back();
-    else go("./", true);
-  };
-  const choices = x && comparable.some((t) => t.id === x.id) ? versions(x) : [];
-  const compare = choices.length
-    ? href("compare", {
-        id: x.id,
-        set: x.book
-          ? [x.book, choices.find((t) => t.book !== x.book).book].join(",")
-          : "",
-      })
-    : "?s=compare";
+function MenuLinks({ active }) {
   return (
-    <header className="sticky top-0 z-30 flex items-center border-b bg-background px-2 lg:px-6">
-      <div className="lg:hidden">
-        <Tool onClick={toggleMenu} title={menuOpen ? "メニューを閉じる" : "メニュー"} icon={menuOpen ? X : Menu} expanded={menuOpen} />
-      </div>
-      <A to="./" className="brand">
-        UI Library
-      </A>
-      <nav className="navigation hidden lg:flex" aria-label="メイン">
-        {Object.entries(nav).map(([k, t]) => (
-          <A key={k} to={href(k)} active={s === k}>
-            {t}
-          </A>
+    <nav className="drawer-links" aria-label="メニュー">
+      {Object.entries(nav).map(([k, title]) => (
+        <A key={k} to={href(k)} active={k === active}>
+          {title}{k === active && <Check aria-hidden="true" />}
+        </A>
+      ))}
+      <div className="drawer-tools">
+        {[[Search, "検索", "search"], [Columns2, "比較", "compare"], [Settings, "設定", "settings"]].map(([Icon, title, k]) => (
+          <A key={k} to={href(k)}><Icon aria-hidden="true" />{title}</A>
         ))}
-      </nav>
-      <div className="flex ml-auto sm:gap-1">
-        <Tool to="?s=search" title="検索" icon={Search} />
-        <Tool to={compare} title="比較" icon={Columns2} />
-        <Tool to="?s=settings" title="設定" icon={Settings} />
       </div>
-    </header>
+    </nav>
+  );
+}
+function Drawer({ active, dialog }) {
+  return (
+    <dialog ref={dialog} id="catalog-menu" className="site-drawer" aria-labelledby="drawer-name"
+      onClick={e => {
+        if (e.target.closest("a[data-route]") || e.target === e.currentTarget && (e.clientX > e.currentTarget.getBoundingClientRect().right || e.clientY > e.currentTarget.getBoundingClientRect().bottom))
+          e.currentTarget.close();
+      }}>
+      <div className="drawer-title">
+        <strong id="drawer-name">UI Library</strong>
+        <button autoFocus type="button" aria-label="メニューを閉じる" onClick={() => dialog.current.close()}><X /></button>
+      </div>
+      <MenuLinks active={active} />
+    </dialog>
   );
 }
 function Grid({ list }) {
@@ -290,7 +281,7 @@ const allOf = (s) =>
             ...items.filter((x) => x.section === "C" && !first.includes(x)),
           ]
         : items.filter((x) => x.section === s);
-function Catalog({ s, book, p, limit, update }) {
+function Catalog({ s, book, p, limit, update, menuButton }) {
   const list = book
       ? book.rows.filter((x) => hasNative(x) && x.topic !== "組み合わせ例")
       : allOf(s),
@@ -316,21 +307,14 @@ function Catalog({ s, book, p, limit, update }) {
     );
   return (
     <>
-      <aside>
-        {book && <Back to={href(s)}>{nav[s]}</Back>}
-        {left.map((t) => (
-          <A key={t} to={to(t)} active={t === cat} className="side">
-            {t || "すべて"}
-          </A>
-        ))}
-      </aside>
       <article>
         {book && (
-          <div className={cat ? "" : "md:hidden"}>
+          <div>
             <Back to={cat ? to() : href(s)}>{cat ? heading : nav[s]}</Back>
           </div>
         )}
         <div className="heading">
+          {!book && menuButton}
           <h1>{cat || heading}</h1>
           {book && (
             <a
@@ -343,7 +327,7 @@ function Catalog({ s, book, p, limit, update }) {
               <ArrowUpRight />
             </a>
           )}
-          <Button variant="ghost" asChild className="md:hidden">
+          <Button variant="ghost" asChild>
             <A to={href(s, { ...p, menu: 1 })}>
               カテゴリ
               <ChevronDown />
@@ -369,6 +353,7 @@ function SearchPage({ p, limit, update }) {
     input = useRef();
   return (
     <section>
+      <Back to="./">デザインシステム</Back>
       <h1>検索</h1>
       <div className="relative">
         <Search className="absolute top-3 left-4 size-5 text-muted-foreground" />
@@ -423,6 +408,7 @@ function Compare({ p, update }) {
   const active = selected.length >= 2 ? selected : choices.slice(0, 3);
   return (
     <article>
+      <Back to="./">デザインシステム</Back>
       <div className="heading">
         <h1>比較</h1>
         <Select value={x.id} onValueChange={(id) => update({ id, set: null })}>
@@ -546,21 +532,14 @@ function Detail({ s, book, p, x }) {
   const parent = href(s, { book: book?.key, cat });
   return (
     <>
-      <aside>
-        <Back to={parent}>{cat}</Back>
-        {siblings.map((t) => (
-          <A key={detail(t)} to={detail(t)} className="side" active={t === x}>
-            {label(t)}
-          </A>
-        ))}
-      </aside>
       <article>
-        <div className="md:hidden">
+        <div>
           <Back to={parent}>{cat}</Back>
         </div>
         {book && <Back to={detail(book)}>{book.title}</Back>}
         <div className="heading">
           <h1>{label(x)}</h1>
+          {refs.length > 0 && <Tool to={href("compare", { id: x.id, set: x.book ? [x.book, refs[0].book].join(",") : "" })} title="この項目を比較" icon={Columns2} />}
           <CopyTool value={location.href} share />
         </div>
         {Object.keys(tabs).length > 1 && (
@@ -685,7 +664,7 @@ function Preferences({ p, refresh }) {
   return (
     <section>
       <Back to={k ? setting(parent) : "./"}>
-        {settings[parent]?.[0] || (k ? "設定" : "UI Library")}
+        {settings[parent]?.[0] || (k ? "設定" : "デザインシステム")}
       </Back>
       <h1>{title}</h1>
       {k === "about" ? (
@@ -727,7 +706,7 @@ function Preferences({ p, refresh }) {
             aria-pressed={root.dataset[k] === v}
           >
             {t}
-            {root.dataset[k] === v && <Check className="text-blue-600" />}
+            {root.dataset[k] === v && <Check aria-hidden="true" />}
           </button>
         ))
       )}
@@ -807,19 +786,15 @@ function App() {
     };
   }, []);
   useLayoutEffect(() => {
-    const sidebar = document.querySelector("aside"),
-      selected = sidebar?.querySelector("[aria-current]");
-    if (sidebar && selected)
-      sidebar.scrollTop =
-        (route.restore ? history.state?.side : null) ??
-        Math.max(0, selected.offsetTop - sidebar.clientHeight / 2);
     window.scrollTo(0, route.restore ? history.state?.top || 0 : 0);
     if (s !== "search")
       document.querySelector("main").focus({ preventScroll: true });
     const pageTitle = document.querySelector("h1")?.textContent;
     document.title = !location.search || !pageTitle ? "UI Library" : `${pageTitle} — UI Library`;
   }, [route]);
-  const props = { s, p, x, book, limit, update, refresh };
+  const dialog = useRef(null);
+  const menuButton = <button className="menu-trigger" type="button" aria-label="メニューを開く" aria-haspopup="dialog" aria-controls="catalog-menu" onClick={() => dialog.current.showModal()}><Menu aria-hidden="true" /></button>;
+  const props = { s, p, x, book, limit, update, refresh, menuButton };
   const isLibrary = s === "D" || s === "L";
   const ob = officialBook(p.book);
   const localBooks = collections
@@ -836,15 +811,12 @@ function App() {
   const isOfficial = isLibrary && ob;
   return (
     <TooltipProvider delayDuration={450}>
-      <Header s={s} x={x} />
-      {isLibrary && <LibraryTabs books={tabs} selected={p.book} />}
+      <Drawer active={s} dialog={dialog} />
       <main key={route.key} id="main" tabIndex={-1}>
         {s === "menu" ? (
           <section>
-            <h1>メニュー</h1>
-            {Object.entries(nav).map(([k, t]) => (
-              <Row key={k} to={href(k)} title={t} />
-            ))}
+            <Back to="./">デザインシステム</Back><h1>メニュー</h1>
+            <MenuLinks active={s} />
           </section>
         ) : s === "settings" ? (
           <Preferences {...props} />
@@ -853,11 +825,11 @@ function App() {
         ) : s === "search" ? (
           <SearchPage {...props} />
         ) : s === "M" && !p.id ? (
-          <MotionLibrary p={p} update={update} />
+          <MotionLibrary p={p} update={update} menuButton={menuButton} />
         ) : isOfficial ? (
           <OfficialCatalog book={ob} p={p} update={update} />
         ) : isLibrary && !p.book ? (
-          <OfficialOverview books={tabs} />
+          <OfficialOverview books={tabs} menuButton={menuButton} />
         ) : x && (!book || (hasNative(x) && x.topic !== "組み合わせ例")) ? (
           <Detail {...props} />
         ) : p.id || (p.book && !book) ? (

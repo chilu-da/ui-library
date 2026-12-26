@@ -413,7 +413,7 @@ function Player({ item }) {
     </>
   );
 }
-export default function MotionLibrary({ p, update }) {
+export default function MotionLibrary({ p, update, menuButton }) {
   const q = p.filter || "",
     active = groups.flatMap((g) => g.items).find((i) => i.id === p.animation),
     fluent = officialBooks.find((b) => b.key === "fluent");
@@ -444,7 +444,7 @@ export default function MotionLibrary({ p, update }) {
       ) : (
         <>
           <div className="heading">
-            <h1>モーション</h1>
+            {menuButton}<h1>モーション</h1>
           </div>
           <div className="official-toolbar">
             <Input
