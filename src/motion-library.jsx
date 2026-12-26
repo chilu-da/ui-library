@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import animateIndex from "./animate-index.json";
 import { officialBooks, officialGroupHref } from "./official";
+import { Back } from "./navigation";
 const categoryLabels = {
   attention_seekers: "注意・反応",
   back_entrances: "バック入場",
@@ -422,10 +423,7 @@ export default function MotionLibrary({ p, update, menuButton }) {
     <article className="motion-library">
       {active ? (
         <>
-          <a data-route="" className="back" href={motionHref()}>
-            <ChevronLeft />
-            モーション
-          </a>
+          <Back to={motionHref()}>モーション</Back>
           <div className="heading">
             <h1>{visibleName(active.label)}</h1>
             {active.css && (

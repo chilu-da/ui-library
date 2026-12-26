@@ -70,6 +70,7 @@ import {
   OfficialEmbed,
 } from "./official";
 import { hasNative } from "./availability";
+import { Back, go } from "./navigation";
 const root = document.documentElement;
 const label = (x) => x.key ? x.title : visibleName(x.label || x.name, japaneseName(x.name));
 const group = (x) => x.topic || x.group || categories[x.cat][0];
@@ -114,40 +115,6 @@ const detail = (x) =>
           id: x.id,
           part: x.label,
         });
-function go(to, replace = false, state = {}) {
-  const current = history.state || {};
-  const depth = current.depth || 0;
-  const here = new URL(location.href), next = new URL(to, here);
-  const section = next.searchParams.get("s");
-  const sameTask = section === here.searchParams.get("s");
-  const auxiliary = ["settings", "compare", "search"].includes(section);
-  const returnTo = auxiliary ? (sameTask ? current.returnTo : {
-    href: here.pathname + here.search + here.hash,
-    title: document.querySelector("main h1")?.textContent || "一覧",
-    depth,
-  }) : undefined;
-  if (!replace) history.replaceState({ ...current, depth, top: scrollY }, "", here);
-  history[replace ? "replaceState" : "pushState"](
-    { depth: depth + (replace ? 0 : 1), returnTo, ...state }, "", next,
-  );
-  window.dispatchEvent(new Event("route"));
-}
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[data-route]");
-  if (
-    !a ||
-    e.metaKey ||
-    e.ctrlKey ||
-    e.altKey ||
-    e.shiftKey ||
-    e.defaultPrevented ||
-    e.button !== 0
-  )
-    return;
-  e.preventDefault();
-  go(a.href);
-});
-history.scrollRestoration = "manual";
 function A({ to, active, children, ...props }) {
   return (
     <a
@@ -189,32 +156,17 @@ function Tool({ to, title, icon: Icon, onClick, expanded }) {
     </Tooltip>
   );
 }
-function Row({ to, title, value, active }) {
+function Row({ to, title, value, active, categoryChoice }) {
   return (
-    <A to={to} className="row">
+    <A to={to} active={active} className="row" data-category-choice={categoryChoice ? "" : undefined}>
       <span>{title}</span>
       <small>{value}</small>
       {active ? <Check /> : <ChevronRight />}
     </A>
   );
 }
-function Back({ to, children }) {
-  return (
-    <A to={to} className="back">
-      <ChevronLeft />
-      {children}
-    </A>
-  );
-}
 function ReturnLink() {
-  const {returnTo, depth} = history.state || {};
-  const steps = returnTo && depth - returnTo.depth;
-  if (!returnTo || !Number.isInteger(steps) || steps <= 0)
-    return <Back to="./">デザインシステム</Back>;
-  return <a href={returnTo.href} className="back" onClick={e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault(); history.go(-steps);
-  }}><ChevronLeft />{returnTo.title}</a>;
+  return <Back to="./">デザインシステム</Back>;
 }
 function MenuLinks({ active }) {
   return (
@@ -315,18 +267,18 @@ function Catalog({ s, book, p, limit, update, menuButton }) {
   if (p.menu)
     return (
       <section>
-        <Back to={to(cat)}>{heading}</Back>
+        <Back to={href(s, { ...p, menu: null })}>{heading}</Back>
         <h1>カテゴリ</h1>
         {book && <Row title={nav[s]} to={href(s)} />}
         {left.map((t) => (
-          <Row key={t} active={t === cat} to={to(t)} title={t || "すべて"} />
+          <Row key={t} active={t === cat} to={to(t)} title={t || "すべて"} categoryChoice />
         ))}
       </section>
     );
   return (
     <>
       <article>
-        {book && (
+        {(book || cat) && (
           <div>
             <Back to={cat ? to() : href(s)}>{cat ? heading : nav[s]}</Back>
           </div>
@@ -554,7 +506,6 @@ function Detail({ s, book, p, x }) {
         <div>
           <Back to={parent}>{cat}</Back>
         </div>
-        {book && <Back to={detail(book)}>{book.title}</Back>}
         <div className="heading">
           <h1>{label(x)}</h1>
           {refs.length > 0 && <Tool to={href("compare", { id: x.id, set: x.book ? [x.book, refs[0].book].join(",") : "" })} title="この項目を比較" icon={Columns2} />}

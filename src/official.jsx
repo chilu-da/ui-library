@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import officialData from "./official-data.json";
+import { Back } from "./navigation";
 export const officialBooks = officialData;
 export const countExamples = (b) =>
   b.groups.reduce((n, g) => n + g.examples.length, 0);
@@ -164,10 +165,7 @@ export function OfficialCatalog({ book: b, p, update }) {
         {group ? (
           <>
             <div className="flex items-center justify-between">
-              <a data-route="" className="back" href={officialHref(b)}>
-                <ChevronLeft />
-                {b.title}
-              </a>
+              <Back to={officialHref(b)}>{b.title}</Back>
               <a href={b.home} {...linkProps} className="external">
                 公式サイト <ArrowUpRight />
               </a>
@@ -194,7 +192,7 @@ export function OfficialCatalog({ book: b, p, update }) {
           </>
         ) : (
           <>
-            <a className="back" data-route="" href="?s=D"><ChevronLeft />デザインシステム</a>
+            <Back to={"?s="+b.section}>{b.section === "L" ? "UIライブラリ" : "デザインシステム"}</Back>
             <div className="heading">
               <h1>{b.title}</h1>
               <a href={b.home} {...linkProps} className="external">
