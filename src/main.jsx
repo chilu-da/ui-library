@@ -115,13 +115,21 @@ const detail = (x) =>
           part: x.label,
         });
 function go(to, replace = false, state = {}) {
-  if (!replace)
-    history.replaceState(
-      { ...history.state, top: scrollY },
-      "",
-      location.href,
-    );
-  history[replace ? "replaceState" : "pushState"](state, "", to);
+  const current = history.state || {};
+  const depth = current.depth || 0;
+  const here = new URL(location.href), next = new URL(to, here);
+  const section = next.searchParams.get("s");
+  const sameTask = section === here.searchParams.get("s");
+  const auxiliary = ["settings", "compare", "search"].includes(section);
+  const returnTo = auxiliary ? (sameTask ? current.returnTo : {
+    href: here.pathname + here.search + here.hash,
+    title: document.querySelector("main h1")?.textContent || "一覧",
+    depth,
+  }) : undefined;
+  if (!replace) history.replaceState({ ...current, depth, top: scrollY }, "", here);
+  history[replace ? "replaceState" : "pushState"](
+    { depth: depth + (replace ? 0 : 1), returnTo, ...state }, "", next,
+  );
   window.dispatchEvent(new Event("route"));
 }
 document.addEventListener("click", (e) => {
@@ -197,6 +205,16 @@ function Back({ to, children }) {
       {children}
     </A>
   );
+}
+function ReturnLink() {
+  const {returnTo, depth} = history.state || {};
+  const steps = returnTo && depth - returnTo.depth;
+  if (!returnTo || !Number.isInteger(steps) || steps <= 0)
+    return <Back to="./">デザインシステム</Back>;
+  return <a href={returnTo.href} className="back" onClick={e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); history.go(-steps);
+  }}><ChevronLeft />{returnTo.title}</a>;
 }
 function MenuLinks({ active }) {
   return (
@@ -353,7 +371,7 @@ function SearchPage({ p, limit, update }) {
     input = useRef();
   return (
     <section>
-      <Back to="./">デザインシステム</Back>
+      <ReturnLink />
       <h1>検索</h1>
       <div className="relative">
         <Search className="absolute top-3 left-4 size-5 text-muted-foreground" />
@@ -408,7 +426,7 @@ function Compare({ p, update }) {
   const active = selected.length >= 2 ? selected : choices.slice(0, 3);
   return (
     <article>
-      <Back to="./">デザインシステム</Back>
+      <ReturnLink />
       <div className="heading">
         <h1>比較</h1>
         <Select value={x.id} onValueChange={(id) => update({ id, set: null })}>
@@ -663,9 +681,7 @@ function Preferences({ p, refresh }) {
   }
   return (
     <section>
-      <Back to={k ? setting(parent) : "./"}>
-        {settings[parent]?.[0] || (k ? "設定" : "デザインシステム")}
-      </Back>
+      {k ? <Back to={setting(parent)}>{settings[parent]?.[0] || "設定"}</Back> : <ReturnLink />}
       <h1>{title}</h1>
       {k === "about" ? (
         <>

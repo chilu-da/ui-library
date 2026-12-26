@@ -120,6 +120,16 @@ const assert = require("node:assert/strict");
       await page.reload();
       await page.locator("html.dark").waitFor();
     });
+    await check("drawer returns to opening list", async () => {
+      for (const name of ["設定","検索","比較"]) {
+        await visit("?s=P");
+        await page.getByRole("button",{name:"メニューを開く"}).click();
+        await page.getByRole("dialog").getByRole("link",{name,exact:true}).click();
+        await page.getByRole("heading",{name,exact:true}).first().waitFor();
+        await page.locator("a.back").first().click();
+        await page.waitForURL(/s=P$/);
+      }
+    });
     console.log("errors", errors);
     assert.equal(errors.length, 0);
   } finally {
