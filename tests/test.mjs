@@ -59,3 +59,9 @@ console.log(
   "collections",
   collections.flatMap((b) => b.rows).length,
 );
+
+// The shipped icon is the exact existing library mark. No global brand/header is resurrected.
+const html = readFileSync("dist/index.html", "utf8");
+assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="/mark.svg" />'));
+assert.deepEqual(readFileSync("dist/mark.svg"), readFileSync("static/mark.svg"));
+assert.ok(readFileSync("dist/app.js", "utf8").includes("quick-tools"));

@@ -127,7 +127,7 @@ function A({ to, active, children, ...props }) {
     </a>
   );
 }
-function Tool({ to, title, icon: Icon, onClick, expanded }) {
+function Tool({ to, title, icon: Icon, onClick, expanded, active }) {
   const style =
     "size-11 p-0 rounded-lg text-foreground [&_svg]:size-[19px]";
   return (
@@ -135,8 +135,8 @@ function Tool({ to, title, icon: Icon, onClick, expanded }) {
       <TooltipTrigger asChild>
         {to ? (
           <Button asChild variant="ghost" className={style}>
-            <A to={to} aria-label={title}>
-              <Icon />
+            <A to={to} active={active} aria-label={title}>
+              <Icon aria-hidden="true" weight={active ? "fill" : "regular"} />
             </A>
           </Button>
         ) : (
@@ -148,12 +148,32 @@ function Tool({ to, title, icon: Icon, onClick, expanded }) {
             aria-label={title}
             aria-expanded={expanded}
           >
-            <Icon />
+            <Icon aria-hidden="true" />
           </Button>
         )}
       </TooltipTrigger>
       <TooltipContent>{title}</TooltipContent>
     </Tooltip>
+  );
+}
+function QuickTools({ s, p }) {
+  const tools = [
+    [Search, "検索", "search"],
+    [Settings, "設定", "settings"],
+    [Columns2, "比較", "compare"],
+  ];
+  return (
+    <nav className="quick-tools" aria-label="共通操作">
+      {tools.map(([Icon, title, key]) => (
+        <Tool
+          key={key}
+          to={s === key && key !== "settings" ? href(key, p) : href(key)}
+          title={title}
+          icon={Icon}
+          active={s === key}
+        />
+      ))}
+    </nav>
   );
 }
 function Row({ to, title, value, active, categoryChoice }) {
@@ -779,6 +799,7 @@ function App() {
   return (
     <TooltipProvider delayDuration={450}>
       <Drawer active={s} dialog={dialog} />
+      <QuickTools s={s} p={p} />
       <main key={route.key} id="main" tabIndex={-1}>
         {s === "menu" ? (
           <section>

@@ -973,6 +973,17 @@ md-linear-progress {
   --border: 210 2% 24%; --input: 180 1% 64%; --ring: 210 65% 63.53%;
 }
 [data-contrast="high"] {--muted-foreground:var(--foreground);--input:var(--foreground);--border:var(--foreground)}
+/* Only the three requested global utilities stay visible; no full-width header. */
+.quick-tools {
+  position:sticky; top:max(8px,env(safe-area-inset-top)); z-index:30;
+  display:flex; align-items:center; width:max-content;
+  margin-block-start:max(8px,env(safe-area-inset-top));
+  margin-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));
+  margin-inline-start:auto; border-radius:12px; background:hsl(var(--background));
+}
+.quick-tools a {flex:none; touch-action:manipulation}
+.quick-tools a[aria-current="page"] {background:hsl(var(--secondary)); color:hsl(var(--foreground))}
+@media(forced-colors:active){.quick-tools a[aria-current="page"]{outline:2px solid Highlight;outline-offset:-2px}}
 #app > main {display:block; min-height:100dvh}
 #app > main > article {width:100%}
 #app > main > article, #app > main > section {padding-top:max(var(--space),env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}
