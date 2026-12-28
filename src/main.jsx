@@ -619,11 +619,11 @@ function Detail({ s, book, p, x }) {
   );
 }
 const settings = {
-  appearance: ["外観", ["theme", "background"]],
+  appearance: ["外観", ["background"]],
   display: ["表示", ["density", "names"]],
   access: ["アクセシビリティ", ["motion", "contrast"]],
   about: ["このサイトについて", []],
-  theme: ["テーマ", { auto: "システム", light: "ライト", dark: "ダーク" }],
+  theme: ["テーマ", { dark: "ダーク" }],
   background: [
     "プレビュー背景",
     { auto: "標準", plain: "ページと同じ", grid: "方眼" },
@@ -700,13 +700,9 @@ function Preferences({ p, refresh }) {
     </section>
   );
 }
-const media = matchMedia("(prefers-color-scheme:dark)");
 function theme() {
-  root.classList.toggle(
-    "dark",
-    root.dataset.theme === "dark" ||
-      (root.dataset.theme !== "light" && media.matches),
-  );
+  root.dataset.theme = "dark";
+  root.classList.add("dark");
 }
 theme();
 function App() {
@@ -763,13 +759,11 @@ function App() {
     addEventListener("popstate", router);
     addEventListener("keydown", keyboard);
     addEventListener("storage", storage);
-    media.addEventListener("change", refresh);
     return () => {
       removeEventListener("route", router);
       removeEventListener("popstate", router);
       removeEventListener("keydown", keyboard);
       removeEventListener("storage", storage);
-      media.removeEventListener("change", refresh);
     };
   }, []);
   useLayoutEffect(() => {

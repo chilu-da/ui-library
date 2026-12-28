@@ -1,7 +1,8 @@
 function preferences() {
   const d = document.documentElement.dataset;
+  d.theme = 'dark';
+  document.documentElement.classList.add('dark');
   for (const key of [
-    "theme",
     "background",
     "density",
     "motion",
