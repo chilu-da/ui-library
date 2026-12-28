@@ -60,8 +60,9 @@ console.log(
   collections.flatMap((b) => b.rows).length,
 );
 
-// The shipped icon is the exact existing library mark. No global brand/header is resurrected.
+// Verify the branded favicon is shipped unchanged and the initial shell is dark.
 const html = readFileSync("dist/index.html", "utf8");
-assert.ok(html.includes('<link rel="icon" type="image/svg+xml" href="/mark.svg" />'));
-assert.deepEqual(readFileSync("dist/mark.svg"), readFileSync("static/mark.svg"));
+assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg"\s*\/?\s*>/);
+assert.match(html, /<html[^>]*class="dark"[^>]*data-theme="dark"/);
+assert.deepEqual(readFileSync("dist/favicon.svg"), readFileSync("static/favicon.svg"));
 assert.ok(readFileSync("dist/app.js", "utf8").includes("quick-tools"));
