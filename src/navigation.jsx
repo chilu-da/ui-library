@@ -1,15 +1,13 @@
 import React from "react";
 import { CaretLeft } from "@phosphor-icons/react";
-import { nav } from "./model";
+import { sectionFor } from "./model";
 
 const pageUrl = value => new URL(value, location.href);
 // Filters, result count, sample tabs and variants belong to the same screen.
 // An opened item, a collection, a category chooser, and each settings page do not.
 function screenKey(url) {
   const p = url.searchParams;
-  const s = Object.hasOwn(nav, p.get("s")) ||
-    ["search", "settings", "menu", "compare"].includes(p.get("s"))
-      ? p.get("s") : p.get("id") ? "C" : "D";
+  const s = sectionFor(p);
   return JSON.stringify([
     s, p.get("book"), s === "compare" ? null : p.get("id"),
     p.get("part"), p.get("group"), p.get("animation"), p.get("page"),
@@ -55,7 +53,7 @@ export function go(to, { replace = false, forgetOrigin = false, categoryChoice =
   const origin = forgetOrigin ? null :
     categoryChoice || screenKey(here) === screenKey(next) ? state.catalogOrigin :
     { href: here.pathname + here.search + here.hash,
-      title: document.querySelector("main h1")?.textContent || "一覧", depth };
+      title: sectionFor(here.searchParams) === "home" ? "ホーム" : document.querySelector("main h1")?.textContent || "一覧", depth };
   if (!replace) history.replaceState({ ...state, catalogDepth: depth, top: scrollY }, "", here);
   history[replace ? "replaceState" : "pushState"]({
     catalogDepth: depth + (replace ? 0 : 1), catalogOrigin: origin,

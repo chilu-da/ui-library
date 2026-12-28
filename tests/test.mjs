@@ -9,6 +9,8 @@ import {
   motion,
   search,
   categories,
+  nav,
+  sectionFor,
 } from "../src/model.js";
 import { hasNative } from "../src/availability.js";
 assert.equal(index.size, items.length);
@@ -66,3 +68,14 @@ assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg
 assert.match(html, /<html[^>]*class="dark"[^>]*data-theme="dark"/);
 assert.deepEqual(readFileSync("dist/favicon.svg"), readFileSync("static/favicon.svg"));
 assert.ok(readFileSync("dist/app.js", "utf8").includes("quick-tools"));
+
+// Home is distinct from the explicit design-system and legacy query routes.
+for (const [query, wanted] of Object.entries({
+  "": "home", "?": "home", "?s=D": "D", "?s=L": "L",
+  "?id=button": "C", "?s=unknown": "D", "?s=unknown&id=button": "C",
+  "?book=material": "D", "?s=search&q=button": "search", "?s=compare&id=button": "compare",
+  "?s=settings&page=appearance": "settings", "?s=menu": "menu",
+  "?s=C&cat=%E9%81%B8%E6%8A%9E&show=128": "C", "?s=F": "F", "?s=P": "P", "?s=M": "M"
+})) assert.equal(sectionFor(new URLSearchParams(query)), wanted);
+assert.deepEqual(Object.keys(nav), ["C","D","L","F","P","M"]);
+assert.ok(readFileSync("dist/app.js", "utf8").includes("home-card"));

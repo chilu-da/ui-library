@@ -24,6 +24,12 @@ import {
   GearSix as Settings,
   X,
   SlidersHorizontal,
+  SquaresFour,
+  Swatches,
+  Books,
+  Shapes,
+  Layout,
+  PlayCircle,
 } from "@phosphor-icons/react";
 import {
   Select,
@@ -50,6 +56,7 @@ import {
   bookOf,
   categories,
   nav,
+  sectionFor,
   first,
   motion,
   search,
@@ -186,11 +193,14 @@ function Row({ to, title, value, active, categoryChoice }) {
   );
 }
 function ReturnLink() {
-  return <Back to="./">デザインシステム</Back>;
+  return <Back to="./">ホーム</Back>;
 }
 function MenuLinks({ active }) {
   return (
     <nav className="drawer-links" aria-label="メニュー">
+      <A to="./" active={active === "home"}>
+        ホーム{active === "home" && <Check aria-hidden="true" />}
+      </A>
       {Object.entries(nav).map(([k, title]) => (
         <A key={k} to={href(k)} active={k === active}>
           {title}{k === active && <Check aria-hidden="true" />}
@@ -217,6 +227,28 @@ function Drawer({ active, dialog }) {
       </div>
       <MenuLinks active={active} />
     </dialog>
+  );
+}
+const homeIcons = { C: SquaresFour, D: Swatches, L: Books, F: Shapes, P: Layout, M: PlayCircle };
+function Home({ menuButton }) {
+  return (
+    <section className="home-screen">
+      <div className="home-heading">
+        {menuButton}
+        <h1>UI Library</h1>
+      </div>
+      <nav className="home-grid" aria-label="カテゴリー">
+        {Object.entries(nav).map(([key, title]) => {
+          const Icon = homeIcons[key];
+          return (
+            <A key={key} to={href(key)} className="home-card">
+              <Icon className="home-card-icon" aria-hidden="true" />
+              <span className="home-card-label">{title}<ChevronRight aria-hidden="true" /></span>
+            </A>
+          );
+        })}
+      </nav>
+    </section>
   );
 }
 function Grid({ list }) {
@@ -712,14 +744,9 @@ function App() {
     theme();
     redraw((v) => v + 1);
   };
-  const p = Object.fromEntries(new URLSearchParams(location.search));
-  const s =
-    Object.hasOwn(nav, p.s) ||
-    ["search", "settings", "menu", "compare"].includes(p.s)
-      ? p.s
-      : p.id
-        ? "C"
-        : "D";
+  const routeParams = new URLSearchParams(location.search);
+  const p = Object.fromEntries(routeParams);
+  const s = sectionFor(routeParams);
   const book = collections.find((b) => b.key === p.book && b.section === s);
   const x =
     p.id && s !== "compare"
@@ -795,9 +822,11 @@ function App() {
       <Drawer active={s} dialog={dialog} />
       <QuickTools s={s} p={p} />
       <main key={route.key} id="main" tabIndex={-1}>
-        {s === "menu" ? (
+        {s === "home" ? (
+          <Home menuButton={menuButton} />
+        ) : s === "menu" ? (
           <section>
-            <Back to="./">デザインシステム</Back><h1>メニュー</h1>
+            <Back to="./">ホーム</Back><h1>メニュー</h1>
             <MenuLinks active={s} />
           </section>
         ) : s === "settings" ? (

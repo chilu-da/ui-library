@@ -15,6 +15,12 @@ export const nav = {
   P: "パターン",
   M: "モーション",
 };
+// The bare URL is the home screen; query routes retain their previous fallback.
+export function sectionFor(params) {
+  const s = params.get("s");
+  return Object.hasOwn(nav, s) || ["search", "settings", "menu", "compare"].includes(s)
+    ? s : params.get("id") ? "C" : params.size === 0 ? "home" : "D";
+}
 export const items = entries.map(([name, desc, cat, kind, param]) => ({
   name,
   desc,
